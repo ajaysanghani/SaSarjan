@@ -1,8 +1,8 @@
-# CoCreate India's Future — website
+# SaSarjan — website
 
 A minimal website for a civic co-creation initiative: a single home page, a `/join`
-application form, the shared `/ecosystem` page and the ecosystem-wide `/ecosystem/join` form. The name "CoCreate India's Future" is a **provisional working name** and can
-be changed in one place.
+application form, the shared `/ecosystem` page and the ecosystem-wide `/ecosystem/join` form. The site is named **SaSarjan** (styled "sa·sarjan" only in the logo artwork), with
+"CoCreate India's Future" as its motto. Both are set in one place, `src/config/site.ts`.
 
 Built with Next.js (App Router), React and TypeScript, using plain CSS and
 [`lucide-react`](https://lucide.dev) icons. Pages are pre-rendered as static HTML. The only

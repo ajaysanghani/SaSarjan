@@ -8,7 +8,7 @@ import { Wordmark } from "./Wordmark";
  * Pass `condensed` on pages that already show the ecosystem tagline and introduction (/ecosystem).
  */
 export function Footer({ condensed = false }: { condensed?: boolean }) {
-  const { name, tagline, nav, links, contactEmail, social, launchYear, cta } = siteConfig;
+  const { name, motto, tagline, nav, links, contactEmail, social, launchYear, cta } = siteConfig;
   const year = new Date().getFullYear();
   const years = year > launchYear ? `${launchYear}–${year}` : `${launchYear}`;
 
@@ -32,7 +32,7 @@ export function Footer({ condensed = false }: { condensed?: boolean }) {
       <div className="container site-footer__inner">
         <div className="site-footer__about">
           <Wordmark />
-          <p className="site-footer__name">{name}</p>
+          <p className="site-footer__name">{motto}</p>
           <p>{tagline}</p>
         </div>
 

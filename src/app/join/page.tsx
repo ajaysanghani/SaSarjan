@@ -11,7 +11,7 @@ import { notionConfigured } from "@/lib/notion";
 export const metadata: Metadata = {
   title: `Join the Initiative — ${siteConfig.name}`,
   description:
-    "Offer your experience to CoCreate India's Future: national and state leadership, operations and implementation, think tank and policy research, mentoring, and young contributors.",
+    "Offer your experience to SaSarjan and help co-create India's future: national and state leadership, operations and implementation, think tank and policy research, mentoring, and young contributors.",
   ...(siteConfig.siteUrl && { alternates: { canonical: "/join" } }),
 };
 
