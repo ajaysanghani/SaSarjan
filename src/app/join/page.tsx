@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alt as shareAlt, size as shareSize } from "@/app/opengraph-image";
 import { ShieldCheck } from "lucide-react";
 import { AnalyticsListener } from "@/components/AnalyticsListener";
 import { Footer } from "@/components/Footer";
@@ -8,11 +9,31 @@ import { siteConfig } from "@/config/site";
 import { joinPage } from "@/content/join-form";
 import { notionConfigured } from "@/lib/notion";
 
+const title = `Join the Initiative — ${siteConfig.name}`;
+const description =
+  "Offer your experience to CoCreate India's Future: national and state leadership, operations and implementation, think tank and policy research, mentoring, and young contributors.";
+
 export const metadata: Metadata = {
-  title: `Join the Initiative — ${siteConfig.name}`,
-  description:
-    "Offer your experience to CoCreate India's Future: national and state leadership, operations and implementation, think tank and policy research, mentoring, and young contributors.",
+  title,
+  description,
   ...(siteConfig.siteUrl && { alternates: { canonical: "/join" } }),
+  // Own share-preview text; otherwise the root layout's home-page title and url are used.
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: siteConfig.name,
+    title,
+    description,
+    // Setting openGraph here drops the root share image, so name it again.
+    images: [{ url: "/opengraph-image", ...shareSize, alt: shareAlt }],
+    ...(siteConfig.siteUrl && { url: "/join" }),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [{ url: "/opengraph-image", alt: shareAlt }],
+  },
 };
 
 export default function JoinPage() {
