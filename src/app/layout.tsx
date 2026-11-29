@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 import "@sasarjan/web-core/styles.css"; // shared footer band and /ecosystem page; before the site's CSS
 import "./globals.css";
 
-const title = `${siteConfig.name} — Co-creating transparent, inclusive and effective systems`;
+const title = `${siteConfig.name} — ${siteConfig.motto}`;
 const description =
   "A civic co-creation initiative inviting people across India's states, Union Territories, professions, generations and languages to collaborate on public systems, civic participation and collective prosperity.";
 

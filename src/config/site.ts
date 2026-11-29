@@ -30,8 +30,11 @@ function urlSetting(direct: string, fromEnv: string | undefined): string | null 
 }
 
 export const siteConfig = {
-  /** Provisional working name. Change freely. */
-  name: "CoCreate India's Future",
+  /** Public name of the site. The logo artwork styles it "sa·sarjan"; text always uses "SaSarjan". */
+  name: "SaSarjan",
+
+  /** Short descriptive line shown with the name in page titles and the footer. */
+  motto: "CoCreate India's Future",
 
   /** Logo shown in the header and footer. Set to null to use the text wordmark instead. */
   logo: {
@@ -42,7 +45,7 @@ export const siteConfig = {
   } as { src: string; alt: string; width: number; height: number } | null,
 
   /** Text wordmark, used when `logo` is null. `accent` is rendered in the accent colour. */
-  wordmark: { lead: "CoCreate", accent: "India's Future" },
+  wordmark: { lead: "Sa", accent: "Sarjan" },
 
   /** Short purpose statement used in the footer and metadata. */
   tagline:

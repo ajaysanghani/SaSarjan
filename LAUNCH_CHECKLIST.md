@@ -10,7 +10,7 @@ Tick items here when their issue is closed.
 - [x] **Notion token for the `/join` form**: `NOTION_TOKEN` is set on the production deployment. sasarjan.com/join shows the live form, not the fallback.
 - [ ] **Verify a live submission**: the Contributor Applications database had no rows as of 22 Oct 2026. Submit one test application on sasarjan.com/join, confirm it appears in Notion with Review Status "New", then delete it.
 - [ ] **WhatsApp Community invitation URL**: set `NEXT_PUBLIC_WHATSAPP_COMMUNITY_URL`.
-- [ ] **Confirm or replace the working name** "CoCreate India's Future". It appears in `src/config/site.ts` (`name`, `wordmark`), in the `/join` copy in `src/content/join-form.ts`, and in the consent text in `src/components/JoinForm.tsx`.
+- [x] **Site name**: decided 29 Nov 2026. The site is **SaSarjan**, with "CoCreate India's Future" as its motto (`name` and `motto` in `src/config/site.ts`).
 - [ ] **Confirm the status statement.** The footer and FAQ say: "This is not a political party or a government programme. It is not endorsed by any government body." Confirm that this is accurate.
 - [x] **Production domain**: sasarjan.com and www.sasarjan.com serve the site from Vercel.
 

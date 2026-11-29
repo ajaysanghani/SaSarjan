@@ -10,7 +10,7 @@ const { nav, launchYear } = siteConfig;
  * Server code only: the config module bundles zod.
  *
  * Deliberately unset:
- * - `siteName`: the ecosystem directory shows "SaSarjan", not the provisional site name.
+ * - `siteName`: defaults to "SaSarjan", which is also this site's name.
  * - `footer.contactEmail`: whether info@sasarjan.com becomes the shared contact is still open.
  *
  * `cocreator` points "Become a CoCreator" and the /ecosystem pathway actions at the "Join the
