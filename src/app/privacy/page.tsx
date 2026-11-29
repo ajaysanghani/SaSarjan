@@ -1,13 +1,35 @@
 import type { Metadata } from "next";
+import { alt as shareAlt, size as shareSize } from "@/app/opengraph-image";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { siteConfig } from "@/config/site";
 import { privacySections, privacyUpdated } from "@/content/privacy";
 
+const title = `Privacy notice — ${siteConfig.name}`;
+const description =
+  "What we collect through the join form, why, who can see it, how long we keep it, and your rights.";
+
 export const metadata: Metadata = {
-  title: `Privacy notice — ${siteConfig.name}`,
-  description: "What we collect through the join form, why, who can see it, how long we keep it, and your rights.",
+  title,
+  description,
   ...(siteConfig.siteUrl && { alternates: { canonical: "/privacy" } }),
+  // Own share-preview text; otherwise the root layout's home-page title and url are used.
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: siteConfig.name,
+    title,
+    description,
+    // Setting openGraph here drops the root share image, so name it again.
+    images: [{ url: "/opengraph-image", ...shareSize, alt: shareAlt }],
+    ...(siteConfig.siteUrl && { url: "/privacy" }),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [{ url: "/opengraph-image", alt: shareAlt }],
+  },
 };
 
 export default function PrivacyPage() {
