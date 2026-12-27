@@ -58,7 +58,7 @@ export default async function EcosystemJoinPage({ searchParams }: { searchParams
             <p className="section__lead">
               {topic?.lead ?? "Tell us a little about yourself, and what you would like to do together."}
             </p>
-            <p className="join-under18">{under18}</p>
+            <p className="join-under18">{topic?.under18 ?? under18}</p>
           </header>
 
           {canSave ? (

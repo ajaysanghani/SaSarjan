@@ -78,7 +78,7 @@ export const offers: Offer[] = [
     openLabel: "Join the Sprint",
     topic: "sprint",
     note: {
-      text: "Start any time after you sign up. It takes about 25 hours in all: roughly 2 hours a day, for 15 days or less.",
+      text: "Start any time after you sign up. It takes about 25 hours in all: roughly 2 hours a day, for 15 days or less. For ages 18 and over. Under 18, you need a parent's consent.",
     },
   },
   {

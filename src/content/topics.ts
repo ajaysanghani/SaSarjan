@@ -15,6 +15,8 @@ export type Topic = {
   thanks: string;
   /** What to include when writing by email, after name and town. */
   details: string[];
+  /** Replaces the usual line for people under 18, where a topic has its own rule. */
+  under18?: string;
   /** One thing to do now, while they wait. */
   thisWeek: string;
 };
@@ -53,7 +55,9 @@ export const topics = {
     lead: "Fifteen days, virtual. Tell us your name, your email and one skill you would like to try.",
     about: "the 15-day Sprint",
     thanks: "the Sprint",
-    details: ["One skill I would like to try", "Age"],
+    details: ["One skill I would like to try", "Age", "If under 18, a parent's name and consent"],
+    under18:
+      "The Sprint is for ages 18 and over. If you are under 18, you need a parent's consent, so please ask a parent to write to us.",
     thisWeek: "Choose one small thing you could finish, and give it fifteen minutes today.",
   },
   internship: {
