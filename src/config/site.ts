@@ -58,8 +58,6 @@ export const siteConfig = {
   },
 
   links: {
-    /** Public Notion form, used on /join only as a fallback while NOTION_TOKEN is not set. */
-    notionFormUrl: urlSetting("", process.env.NEXT_PUBLIC_NOTION_FORM_URL),
     /** WhatsApp Community invitation. WhatsApp buttons are hidden until this is set. */
     whatsappCommunityUrl: urlSetting("", process.env.NEXT_PUBLIC_WHATSAPP_COMMUNITY_URL),
     /** Privacy notice. Defaults to the /privacy page on this site; set the env var to use another URL. */

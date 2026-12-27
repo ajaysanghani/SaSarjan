@@ -7,10 +7,11 @@ Tick items here when their issue is closed.
 ## Owner input required
 
 ### Required
-- [ ] **Notion token for both forms**: connect the integration to Contributor Applications and Ecosystem Join Requests, set `NOTION_TOKEN` in Vercel (Production), and redeploy. On 27 December 2026 both forms still showed "being set up".
+- [ ] **Notion token for both forms**: connect the integration to Contributor Applications and Ecosystem Join Requests, set `NOTION_TOKEN` in Vercel (Production), and redeploy. Until then both pages offer a ready-started email instead.
 - [ ] **Verify live submissions**: send one message through /join and one through /ecosystem/join, confirm each appears in Notion with Review Status "New", then delete them.
-- [ ] **Operator**: name the person who answers messages and runs the first programme. Only then mark an offer open in `src/content/offers.ts`.
-- [ ] **Sprint price**: this site says ₹99; talentexcel.com includes the first Sprint in its ₹365 plan. Make both the same.
+- [x] **Operator**: the operations teams of the partner firms, Incubator.in and 10xGrowth (27 December 2026).
+- [ ] **Start dates and payment**: add each start date to `src/content/offers.ts`, and the payment page as `actionUrl`. Until then people join by email.
+- [ ] **Sprint price**: ₹99 for the virtual Sprint, decided 27 December 2026. talentexcel.com still includes its first Sprint in a ₹365 plan.
 - [ ] **Inner Technology**: itvidya.com and the shared footer package still say "IT Vidya".
 - [ ] **WhatsApp Community invitation URL**: set `NEXT_PUBLIC_WHATSAPP_COMMUNITY_URL`.
 - [x] **Name**: SaSarjan, with the motto "CoCreate India's Future".

@@ -1,6 +1,7 @@
 import { ShieldCheck } from "lucide-react";
 import { JoinForm } from "@/components/JoinForm";
 import { PageShell } from "@/components/PageShell";
+import { WriteToUs } from "@/components/WriteToUs";
 import { siteConfig } from "@/config/site";
 import { joinGroups, notSure } from "@/content/intentions";
 import { joinPage, under18 } from "@/content/join-form";
@@ -54,25 +55,10 @@ export default function JoinPage() {
             {notionConfigured() ? (
               <JoinForm contactEmail={contactEmail} />
             ) : (
-              // Without storage the form could not save anything, so it is not shown at all.
-              <div className="join-alert" role="note">
-                <p className="join-alert__title">The application form is being set up.</p>
-                {links.notionFormUrl ? (
-                  <p>
-                    In the meantime, please <a href={links.notionFormUrl}>apply here</a>.
-                  </p>
-                ) : (
-                  contactEmail && (
-                    <p>
-                      In the meantime, please email{" "}
-                      <a href={`mailto:${contactEmail}?subject=${encodeURIComponent("Joining SaSarjan")}`}>
-                        {contactEmail}
-                      </a>{" "}
-                      and tell us a little about yourself.
-                    </p>
-                  )
-                )}
-              </div>
+              // Without storage the form could not save anything, so an email takes its place.
+              contactEmail && (
+                <WriteToUs email={contactEmail} subject={joinPage.email.subject} details={joinPage.email.details} />
+              )
             )}
           </div>
 

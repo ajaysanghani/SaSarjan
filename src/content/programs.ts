@@ -7,6 +7,13 @@ const launch = getOffer("launch-program");
 export const programsPage = {
   heading: "You do not learn to swim by reading about water",
   text: "There are four steps here, from an evening's talk to a real launch. Begin at the bank. Go in as far as you like, and come out whenever you want.",
+  runBy: {
+    before: "All four are run by the operations teams of our partner firms,",
+    brands: ["incubator", "10xgrowth"],
+  },
+  /** Beside the button of a paid program that has no start date in offers.ts yet. */
+  howToJoin:
+    "Join by email. We will reply with the start date, the weekly hours and how to pay. Please pay only after that.",
   steps: [
     {
       offerId: "openminds",

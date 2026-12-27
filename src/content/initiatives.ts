@@ -129,7 +129,8 @@ export const initiatives: Initiative[] = [
           text: "name a person of any age whose work has helped others.",
         },
         {
-          label: "prepared",
+          label: "open",
+          offerId: "sprint",
           title: "The first Sprint",
           text: "one skill in 15 days, planned for 1 to 15 February 2027, for ages 18 and over.",
           until: "2027-02-01",

@@ -1,13 +1,17 @@
 import { ShieldCheck } from "lucide-react";
 import { EcosystemJoinForm } from "@/components/EcosystemJoinForm";
 import { PageShell } from "@/components/PageShell";
+import { WriteToUs } from "@/components/WriteToUs";
 import { siteConfig } from "@/config/site";
 import { under18 } from "@/content/join-form";
+import { offers } from "@/content/offers";
 import { findQuestion } from "@/content/questions";
 import { findTopic } from "@/content/topics";
 import { interestLabel } from "@/lib/ecosystem-join";
+import { mailLink } from "@/lib/mail";
 import { pageMetadata } from "@/lib/metadata";
 import { notionConfigured } from "@/lib/notion";
+import { offerState } from "@/lib/offers";
 
 export const metadata = pageMetadata("ecosystem-join");
 
@@ -25,8 +29,24 @@ export default async function EcosystemJoinPage({ searchParams }: { searchParams
     : topic
       ? `About: ${topic.about}\n\n`
       : "";
-  const subject = question ? `Helping with: ${question.question}` : topic && `About: ${topic.about}`;
-  const mailto = `mailto:${contactEmail}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
+  const chosen = interestLabel(typeof interest === "string" ? interest : topic?.interest);
+  const subject = question
+    ? `Helping with: ${question.question}`
+    : topic
+      ? `About: ${topic.about}`
+      : `Taking part in SaSarjan${chosen ? `: ${chosen}` : ""}`;
+  const mailto = contactEmail ? mailLink(contactEmail, subject) : "";
+  const canSave = notionConfigured();
+  const program = offers.find((o) => o.topic === topic?.id && o.batch && offerState(o).kind === "open");
+  const nextSteps = [
+    canSave ? "We receive your details." : "We receive your email.",
+    ...(program
+      ? ["We reply with the start date, the weekly hours and how to pay.", "You decide. Please pay only after that."]
+      : [
+          "We look for the initiative or the people who fit best.",
+          "If there is a good fit, we contact you by email.",
+        ]),
+  ];
 
   return (
     <PageShell className="join-page">
@@ -41,31 +61,23 @@ export default async function EcosystemJoinPage({ searchParams }: { searchParams
             <p className="join-under18">{under18}</p>
           </header>
 
-          {notionConfigured() ? (
+          {canSave ? (
             <EcosystemJoinForm
               contactEmail={contactEmail}
               mailto={mailto}
-              initialInterest={interestLabel(typeof interest === "string" ? interest : topic?.interest)}
+              initialInterest={chosen}
               initialMessage={message}
               topic={topic && { thanks: topic.thanks, thisWeek: topic.thisWeek }}
             />
           ) : (
-            // Without storage the form could not save anything, so it is not shown at all.
-            <div className="join-alert" role="note">
-              <p className="join-alert__title">This form is being set up.</p>
-              {contactEmail && (
-                <>
-                  <p>
-                    In the meantime, please email <a href={mailto}>{contactEmail}</a>. A few lines are enough.
-                  </p>
-                  <p className="join-alert__action">
-                    <a className="btn btn--primary" href={mailto}>
-                      Write an email
-                    </a>
-                  </p>
-                </>
-              )}
-            </div>
+            // Without storage the form could not save anything, so an email takes its place.
+            contactEmail && (
+              <WriteToUs
+                email={contactEmail}
+                subject={subject}
+                details={["Name", "Town or city", ...(topic?.details ?? ["How I would like to take part"])]}
+              />
+            )
           )}
         </div>
 
@@ -74,14 +86,14 @@ export default async function EcosystemJoinPage({ searchParams }: { searchParams
             What happens next
           </h2>
           <ol className="join-aside__steps">
-            <li>We receive your details.</li>
-            <li>We look for the initiative or the people who fit best.</li>
-            <li>If there is a good fit, we contact you by email.</li>
+            {nextSteps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
           </ol>
           <p className="join-aside__privacy">
             <ShieldCheck aria-hidden="true" focusable="false" />
             <span>
-              We ask only for what we need. Only your name, email and interest are required. Read the{" "}
+              We ask only for what we need. {canSave && "Only your name, email and interest are required. "}Read the{" "}
               <a href={siteConfig.links.privacyNoticeUrl}>privacy notice</a>.
             </span>
           </p>

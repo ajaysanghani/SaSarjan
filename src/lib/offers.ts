@@ -11,7 +11,7 @@ export type LabelId = keyof typeof labels;
 
 export type OfferState =
   | { kind: "open"; label: "open" }
-  /** Confirmed and complete, but the first day is still ahead. */
+  /** Confirmed, but the first day is still ahead. */
   | { kind: "opens-on"; label: "prepared"; date: string }
   | { kind: "soon"; label: "prepared" }
   | { kind: "hidden"; label: "prepared" };
@@ -28,13 +28,12 @@ export function todayInIndia(now = new Date()): string {
   }).format(now);
 }
 
-/** Decides what a visitor sees for an offer. Anything missing, wrong or past shows as "soon". */
+/** Decides what a visitor sees for an offer. Anything unconfirmed, wrong or past shows as "soon". */
 export function offerState(offer: Offer, today = todayInIndia()): OfferState {
   if (offer.status === "hidden") return { kind: "hidden", label: "prepared" };
   const soon: OfferState = { kind: "soon", label: "prepared" };
 
-  if (offer.status !== "open" || offer.operatorConfirmed !== true || !offer.actionUrl) return soon;
-  if (offer.batch && (!offer.startDate || !offer.seats)) return soon;
+  if (offer.status !== "open" || offer.operatorConfirmed !== true) return soon;
   if ([offer.startDate, offer.endDate].some((d) => d && !ISO_DATE.test(d))) return soon;
   if (offer.endDate && today > offer.endDate) return soon;
   if (offer.startDate && today < offer.startDate) {

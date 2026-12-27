@@ -1,7 +1,9 @@
+import { Fragment } from "react";
 import { PageShell } from "@/components/PageShell";
 import { ProgramButton } from "@/components/ProgramButton";
 import { Answers, EndStep, MoreLink } from "@/components/ui";
 import { Bank } from "@/components/visuals/Bank";
+import { getBrand } from "@/config/brands";
 import { programsPage as copy } from "@/content/programs";
 import { pageMetadata } from "@/lib/metadata";
 import { getOffer, lengthAndPrice, offerNote, priceText } from "@/lib/offers";
@@ -18,6 +20,16 @@ export default function ProgramsPage() {
       <section className="container opening">
         <h1 className="opening__heading">{copy.heading}</h1>
         <p className="opening__text">{copy.text}</p>
+        <p className="opening__small">
+          {copy.runBy.before}{" "}
+          {copy.runBy.brands.map(getBrand).map(({ id, name, page }, i) => (
+            <Fragment key={id}>
+              {i > 0 && " and "}
+              <a href={page}>{name}</a>
+            </Fragment>
+          ))}
+          .
+        </p>
       </section>
 
       <nav className="riverbank" aria-label="The four steps">

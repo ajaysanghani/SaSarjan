@@ -34,7 +34,7 @@ export const privacySections: { heading: string; paragraphs?: string[]; list?: s
       "Required: name, email and how you would like to take part.",
       "Optional: organisation, the initiative you are interested in, skills, what you would like to contribute, and a message.",
     ],
-    note: "If you arrive from a link about one topic, such as offering a space or helping with a question, the message box already begins with a line that names it. You can change or remove that line. It is saved only as part of your message. By sending this form, you agree that we may store it and contact you.",
+    note: "If you arrive from a link about one topic, such as offering a space or helping with a question, the message box already begins with a line that names it. You can change or remove that line. It is saved only as part of your message. By sending this form, you agree that we may store it and contact you. If you write to us by email instead, we receive your email address and whatever you choose to write, and we use it in the same way.",
   },
   {
     heading: "What we never collect",

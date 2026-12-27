@@ -19,6 +19,11 @@ export const joinPage = {
     heading: "Ready to join SaSarjan?",
     lead: "Tell us about your experience and how you would like to contribute. It takes about one minute, and you can add more if you like.",
   },
+  /** Used while the form has nowhere to save. */
+  email: {
+    subject: "Joining SaSarjan",
+    details: ["Name", "Town and state", "What I do now", "How I would like to contribute"],
+  },
   privacy:
     "We never ask for Aadhaar numbers or identity documents. Questions about age and gender are optional and help us see who is missing.",
   next: {

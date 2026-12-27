@@ -43,9 +43,9 @@ After checking the facts on the initiative websites, update `factsChecked` in `o
 
 ### Open a programme
 
-In `src/content/offers.ts`, set `status: "open"`, `operatorConfirmed: true` and `actionUrl`. A batch
-programme also needs `startDate` and `seats`. If anything is missing, or the end date has passed, the
-site keeps saying "Being prepared". This repository is public: never write an operator's name, a
+In `src/content/offers.ts`, set `status: "open"` and `operatorConfirmed: true`. When there is a page to
+register or pay, put it in `actionUrl`; until then the button leads to our "write to us" page. To close
+a programme, set `status: "soon"`, and the site says "Being prepared". This repository is public: never write an operator's name, a
 phone number or a private invite link in it.
 
 ### Replace a logo
@@ -79,8 +79,7 @@ A hidden honeypot field and a minimum fill time of 4 seconds filter out simple b
 fake success message. If Notion rejects a submission, the visitor sees an error and the details
 are logged on the server as `[join] Could not save application`.
 
-Until `NOTION_TOKEN` is set, `/join` shows "The application form is being set up" and links to
-`NEXT_PUBLIC_NOTION_FORM_URL`, or to an email to the contact address if no form URL is set.
+Until `NOTION_TOKEN` is set, `/join` shows a ready-started email instead of the form.
 
 ### Join the Ecosystem form (`/ecosystem/join`)
 
@@ -99,8 +98,7 @@ changes the heading and starts the message; the other ecosystem sites can link t
   quiet success, nothing is saved) and an in-memory rate limit of 5 attempts per 10 minutes per IP
   (best-effort: per serverless instance).
 - **No false confirmations:** the success message appears only after Notion accepted the row.
-  Until `NOTION_TOKEN` is set, the page shows "The joining form is being set up" with the contact
-  email, and `site.config.ts` leaves `cocreator` unset so /ecosystem hides its join buttons.
+  Until `NOTION_TOKEN` is set, the page shows a ready-started email instead of the form.
 
 **To switch it on** (one step, shared with `/join`): in Notion, connect the site's integration to
 both *Contributor Applications* and *Ecosystem Join Requests* (⋯ → Connections), set
@@ -109,7 +107,6 @@ both *Contributor Applications* and *Ecosystem Join Requests* (⋯ → Connectio
 ### External URLs
 
 - `NEXT_PUBLIC_WHATSAPP_COMMUNITY_URL` is the WhatsApp Community invitation link. WhatsApp buttons and the community card appear only once it is set.
-- `NEXT_PUBLIC_NOTION_FORM_URL` is optional: a public Notion form used on `/join` only as the fallback described above.
 
 Only absolute `http(s)` URLs are accepted. Visitors are never sent to a guessed address.
 

@@ -2,7 +2,6 @@ import "server-only";
 import { defineSiteConfig } from "@sasarjan/web-core/config";
 import { nav } from "@/config/nav";
 import { ecosystemJoinHref, joinHref, siteConfig } from "@/config/site";
-import { notionConfigured } from "@/lib/notion";
 
 const { launchYear } = siteConfig;
 
@@ -14,13 +13,12 @@ const { launchYear } = siteConfig;
  * - `siteName`: defaults to "SaSarjan", which is also this site's name.
  * - `footer.contactEmail`: whether info@sasarjan.com becomes the shared contact is still open.
  *
- * `cocreator` points "Become a CoCreator" and the /ecosystem pathway actions at the "Join the
- * Ecosystem" form, but only once that form can save (NOTION_TOKEN is set when the site is built).
- * Until then those calls to action stay hidden rather than lead to a form that cannot work.
+ * `cocreator` points "Become a CoCreator" and the /ecosystem pathway actions at /ecosystem/join,
+ * which shows the form, or a ready-started email while NOTION_TOKEN is not set.
  */
 export const site = defineSiteConfig({
   siteId: "sasarjan",
-  ...(notionConfigured() && { cocreator: { href: ecosystemJoinHref } }),
+  cocreator: { href: ecosystemJoinHref },
   footer: {
     // Shown only by the `full` variant. This site renders `band` inside its own footer.
     siteLinks: [

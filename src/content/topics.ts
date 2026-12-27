@@ -13,6 +13,8 @@ export type Topic = {
   about: string;
   /** The same thing in the thank-you line: "Thank you for writing to us about …". */
   thanks: string;
+  /** What to include when writing by email, after name and town. */
+  details: string[];
   /** One thing to do now, while they wait. */
   thisWeek: string;
 };
@@ -24,6 +26,7 @@ export const topics = {
     lead: "Tell us a little about your university or college, and who might like to sit in the circle.",
     about: "a Kendra in our university",
     thanks: "a Kendra in your university",
+    details: ["University or college", "Who might like to sit in the circle"],
     thisWeek: "Ask three students and one colleague: what would we love to see our young people do?",
   },
   "kendra-space": {
@@ -32,6 +35,7 @@ export const topics = {
     lead: "Where is it, how big is it, and who lives or works nearby? A few lines are enough.",
     about: "a space that could become a Kendra",
     thanks: "your space",
+    details: ["Where the space is", "How big it is", "Who lives or works nearby"],
     thisWeek: "Stand in your space for ten minutes, and notice who walks past.",
   },
   openminds: {
@@ -40,30 +44,34 @@ export const topics = {
     lead: "Tell us where you are, and whether you would like to join a circle or begin one.",
     about: "starting or joining an OpenMinds circle",
     thanks: "an OpenMinds circle",
+    details: ["Join a circle or begin one"],
     thisWeek: "Ask a friend: what did you once love doing that you have stopped?",
   },
   sprint: {
     interest: "learner",
-    heading: "Hear when the Sprint opens",
-    lead: "Leave your name and email, and one skill you would like to try.",
+    heading: "Join the Sprint",
+    lead: "Fifteen days, virtual. Tell us your name, your email and one skill you would like to try.",
     about: "the 15-day Sprint",
     thanks: "the Sprint",
+    details: ["One skill I would like to try", "Age"],
     thisWeek: "Choose one small thing you could finish, and give it fifteen minutes today.",
   },
   internship: {
     interest: "learner",
-    heading: "Hear when the Internship opens",
-    lead: "Leave your name and email, and tell us what you would like to practise.",
+    heading: "Join the Internship",
+    lead: "Sixty days, virtual. Tell us your name, your email and what you would like to practise.",
     about: "the 60-day Internship",
     thanks: "the Internship",
+    details: ["What I would like to practise", "Age"],
     thisWeek: "Find one small business near you, and ask what takes up most of their time.",
   },
   "launch-program": {
     interest: "entrepreneur",
-    heading: "Hear when the Launch Program opens",
-    lead: "Leave your name and email, and tell us about your team and your idea.",
+    heading: "Join the Launch Program",
+    lead: "A hundred days, virtual. Tell us your name, your email, who is in your team and what your idea is.",
     about: "the 100-day Launch Program",
     thanks: "the Launch Program",
+    details: ["Who is in our team", "Our idea"],
     thisWeek: "Tell your idea to five people who would use it, and write down what they say.",
   },
   startup: {
@@ -72,6 +80,7 @@ export const topics = {
     lead: "What problem does it solve, and who has it?",
     about: "our venture",
     thanks: "your venture",
+    details: ["The problem it solves", "Who has this problem"],
     thisWeek: "Tell your idea to five people who would use it, and write down what they say.",
   },
   "share-a-problem": {
@@ -80,6 +89,7 @@ export const topics = {
     lead: "Tell us about something you see that still needs solving. You do not need to know the answer.",
     about: "a problem that needs solving",
     thanks: "a problem that matters to you",
+    details: ["The problem", "Where it happens"],
     thisWeek: "Tell two neighbours about it, and ask what they have noticed.",
   },
   "offer-help": {
@@ -88,6 +98,7 @@ export const topics = {
     lead: "Tell us which question you care about, and what you could bring to it.",
     about: "helping with a question",
     thanks: "the help you could give",
+    details: ["What I could bring"],
     thisWeek: "Talk to one person who lives with this question every day. Only listen.",
   },
   organisation: {
@@ -96,6 +107,7 @@ export const topics = {
     lead: "Tell us about your organisation, and what you might like to do together.",
     about: "what our organisation could offer",
     thanks: "your organisation",
+    details: ["Organisation", "What we might do together"],
     thisWeek: "Ask your own people which problem they live with every day.",
   },
   support: {
@@ -104,6 +116,7 @@ export const topics = {
     lead: "Tell us which question you care about. We do not collect money on this website.",
     about: "supporting a question with money",
     thanks: "the question you care about",
+    details: ["The question I care about"],
     thisWeek: "Visit one place that works on the question you care about, and ask what they are short of.",
   },
 } satisfies Record<string, Topic>;

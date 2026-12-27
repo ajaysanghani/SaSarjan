@@ -2,12 +2,14 @@
  * Every offer: price, length, dates and status. This is the only place they are written.
  *
  * How an offer looks to a visitor is decided by `offerState` in src/lib/offers.ts. It shows as open
- * only when ALL of these are true, so a half-filled entry can never make a false promise:
+ * only when ALL of these are true:
  *   - status is "open"
- *   - operatorConfirmed is true (a named person has agreed to run it)
- *   - actionUrl is filled in
- *   - today, in India, is on or after startDate and on or before endDate
- *   - for a batch program: startDate and seats are filled in
+ *   - operatorConfirmed is true (someone has agreed to run it)
+ *   - today, in India, is on or after startDate and on or before endDate, where they are filled in
+ *
+ * Open programs without an actionUrl are joined by writing to us. Until a batch has a start date,
+ * the page says that the date is sent by email. Fill in startDate only when registration itself
+ * should wait for that day; use `note` for the days a batch runs.
  *
  * This repository is public: never write an operator's name, a phone number or an invite link here.
  */
@@ -27,12 +29,13 @@ export type Offer = {
   days?: number;
   status: "open" | "soon" | "hidden";
   operatorConfirmed: boolean;
-  /** Runs in groups that start together, so it also needs a start date and seats. */
+  /** Paid, and runs in groups that start together: the date and how to pay are sent by email. */
   batch: boolean;
   /** Dates as YYYY-MM-DD, India time. */
   startDate: string | null;
   endDate: string | null;
   seats: number | null;
+  /** Where to register or pay. While null, the button leads to our "write to us" page. */
   actionUrl: string | null;
   /** Button text once it is open. */
   openLabel: string;
@@ -51,8 +54,8 @@ export const offers: Offer[] = [
     give: "Give one evening.",
     get: "Leave with a question worth following.",
     price: "Free",
-    status: "soon",
-    operatorConfirmed: false,
+    status: "open",
+    operatorConfirmed: true,
     batch: false,
     startDate: null,
     endDate: null,
@@ -67,11 +70,11 @@ export const offers: Offer[] = [
     title: "Sprint",
     give: "Give a little time each day.",
     get: "Leave with one finished piece, and honest words from a real person about it.",
-    // Not settled: talentexcel.com includes the first Sprint in its ₹365 plan. Both sites must match.
+    // ₹99 for the virtual Sprint. talentexcel.com still includes its first Sprint in a ₹365 plan.
     price: 99,
     days: 15,
-    status: "soon",
-    operatorConfirmed: false,
+    status: "open",
+    operatorConfirmed: true,
     batch: true,
     startDate: null,
     endDate: null,
@@ -91,8 +94,8 @@ export const offers: Offer[] = [
     get: "Leave with work you can show.",
     price: 499,
     days: 60,
-    status: "soon",
-    operatorConfirmed: false,
+    status: "open",
+    operatorConfirmed: true,
     batch: true,
     startDate: null,
     endDate: null,
@@ -109,8 +112,8 @@ export const offers: Offer[] = [
     price: 4995,
     teamSize: 5,
     days: 100,
-    status: "soon",
-    operatorConfirmed: false,
+    status: "open",
+    operatorConfirmed: true,
     batch: true,
     startDate: null,
     endDate: null,
