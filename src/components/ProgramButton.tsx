@@ -1,7 +1,7 @@
 import { findTopic, joinLink } from "@/content/topics";
 import type { Offer } from "@/content/offers";
 import { programsPage } from "@/content/programs";
-import { dateText, offerState } from "@/lib/offers";
+import { dateText, joinedByReply, offerState } from "@/lib/offers";
 import { CtaLink } from "./CtaLink";
 import { StatusLabel } from "./ui";
 
@@ -25,7 +25,7 @@ export function ProgramButton({ offer }: { offer: Offer }) {
         event="program_button"
         eventId={offer.id}
       />
-      {isOpen && offer.batch && !offer.startDate && <p className="small">{programsPage.howToJoin}</p>}
+      {joinedByReply(offer) && <p className="small">{programsPage.howToJoin}</p>}
     </div>
   );
 }

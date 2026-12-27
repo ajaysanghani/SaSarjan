@@ -42,6 +42,10 @@ export function offerState(offer: Offer, today = todayInIndia()): OfferState {
   return { kind: "open", label: "open" };
 }
 
+/** Open and paid, but with no page to pay on yet: we reply with how to begin and how to pay. */
+export const joinedByReply = (offer: Offer, today = todayInIndia()) =>
+  offerState(offer, today).kind === "open" && typeof offer.price === "number" && !offer.actionUrl;
+
 export function getOffer(id: string): Offer {
   const offer = offers.find((o) => o.id === id);
   if (!offer) throw new Error(`No offer with id "${id}" in src/content/offers.ts`);
@@ -75,7 +79,7 @@ export function dateText(iso: string, withYear = true): string {
 
 /** The offer's note for visitors, until the day it stops being useful. */
 export function offerNote(offer: Offer, today = todayInIndia()): string | null {
-  return offer.note && today <= offer.note.hideAfter ? offer.note.text : null;
+  return offer.note && (!offer.note.hideAfter || today <= offer.note.hideAfter) ? offer.note.text : null;
 }
 
 /** What the Studio's facts and buttons should say today. */

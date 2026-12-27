@@ -67,7 +67,7 @@ export const siteConfig = {
   },
 
   /** Contact email shown in the footer and used as the "Join" fallback. */
-  contactEmail: setting("info@sasarjan.com", process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+  contactEmail: setting("team@sasarjan.com", process.env.NEXT_PUBLIC_CONTACT_EMAIL),
 
   /** Social profiles, if any. Only add real, verified profiles. */
   social: [] as { label: string; url: string }[],

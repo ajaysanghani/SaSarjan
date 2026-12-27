@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site";
  * the hosting (Vercel), analytics or the review team change.
  */
 
-const email = siteConfig.contactEmail ?? "info@sasarjan.com";
+const email = siteConfig.contactEmail ?? "team@sasarjan.com";
 
 export const privacyUpdated = "27 December 2026";
 

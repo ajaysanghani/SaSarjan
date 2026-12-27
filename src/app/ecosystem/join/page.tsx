@@ -11,7 +11,7 @@ import { interestLabel } from "@/lib/ecosystem-join";
 import { mailLink } from "@/lib/mail";
 import { pageMetadata } from "@/lib/metadata";
 import { notionConfigured } from "@/lib/notion";
-import { offerState } from "@/lib/offers";
+import { joinedByReply } from "@/lib/offers";
 
 export const metadata = pageMetadata("ecosystem-join");
 
@@ -37,11 +37,11 @@ export default async function EcosystemJoinPage({ searchParams }: { searchParams
       : `Taking part in SaSarjan${chosen ? `: ${chosen}` : ""}`;
   const mailto = contactEmail ? mailLink(contactEmail, subject) : "";
   const canSave = notionConfigured();
-  const program = offers.find((o) => o.topic === topic?.id && o.batch && offerState(o).kind === "open");
+  const program = offers.find((o) => o.topic === topic?.id && joinedByReply(o));
   const nextSteps = [
     canSave ? "We receive your details." : "We receive your email.",
     ...(program
-      ? ["We reply with the start date, the weekly hours and how to pay.", "You decide. Please pay only after that."]
+      ? ["We reply with how to begin and how to pay.", "You decide. Please pay only after that."]
       : [
           "We look for the initiative or the people who fit best.",
           "If there is a good fit, we contact you by email.",

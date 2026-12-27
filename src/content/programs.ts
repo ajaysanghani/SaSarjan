@@ -11,9 +11,9 @@ export const programsPage = {
     before: "All four are run by the operations teams of our partner firms,",
     brands: ["incubator", "10xgrowth"],
   },
-  /** Beside the button of a paid program that has no start date in offers.ts yet. */
+  /** Beside the button of a paid program that has no page of its own to pay on yet. */
   howToJoin:
-    "Join by email. We will reply with the start date, the weekly hours and how to pay. Please pay only after that.",
+    "Join by email. We will reply with how to begin and how to pay. Please pay only after that.",
   steps: [
     {
       offerId: "openminds",
@@ -86,7 +86,7 @@ export const programsPage = {
       { q: "Do I need experience?", a: "No. Bring curiosity and a little time each day." },
       {
         q: "Can I do it beside college or a job?",
-        a: "They are virtual, so you can join from anywhere. We will share the weekly hours before you pay.",
+        a: "The three paid programs are virtual, so you can join from anywhere. A Sprint takes roughly 2 hours a day. For the others, ask us about the hours before you pay.",
       },
       {
         q: "Will I get a job or funding?",

@@ -131,9 +131,8 @@ export const initiatives: Initiative[] = [
         {
           label: "open",
           offerId: "sprint",
-          title: "The first Sprint",
-          text: "one skill in 15 days, planned for 1 to 15 February 2027, for ages 18 and over.",
-          until: "2027-02-01",
+          title: "Sprint",
+          text: "one skill in about 25 hours, over 15 days or less. Start any time.",
         },
         {
           label: "prepared",

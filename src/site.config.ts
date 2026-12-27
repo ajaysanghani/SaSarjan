@@ -11,7 +11,7 @@ const { launchYear } = siteConfig;
  *
  * Deliberately unset:
  * - `siteName`: defaults to "SaSarjan", which is also this site's name.
- * - `footer.contactEmail`: whether info@sasarjan.com becomes the shared contact is still open.
+ * - `footer.contactEmail`: whether team@sasarjan.com becomes the shared contact is still open.
  *
  * `cocreator` points "Become a CoCreator" and the /ecosystem pathway actions at /ecosystem/join,
  * which shows the form, or a ready-started email while NOTION_TOKEN is not set.

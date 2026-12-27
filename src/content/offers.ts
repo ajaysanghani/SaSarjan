@@ -7,9 +7,8 @@
  *   - operatorConfirmed is true (someone has agreed to run it)
  *   - today, in India, is on or after startDate and on or before endDate, where they are filled in
  *
- * Open programs without an actionUrl are joined by writing to us. Until a batch has a start date,
- * the page says that the date is sent by email. Fill in startDate only when registration itself
- * should wait for that day; use `note` for the days a batch runs.
+ * An open program without an actionUrl is joined by writing to us. When a program gets its own page
+ * for joining or paying, put that address in actionUrl and every button for it follows.
  *
  * This repository is public: never write an operator's name, a phone number or an invite link here.
  */
@@ -29,8 +28,6 @@ export type Offer = {
   days?: number;
   status: "open" | "soon" | "hidden";
   operatorConfirmed: boolean;
-  /** Paid, and runs in groups that start together: the date and how to pay are sent by email. */
-  batch: boolean;
   /** Dates as YYYY-MM-DD, India time. */
   startDate: string | null;
   endDate: string | null;
@@ -43,8 +40,8 @@ export type Offer = {
   alwaysOpenLabel?: boolean;
   /** Topic for the "write to us" link. See src/content/topics.ts. */
   topic: string;
-  /** A short note for visitors, hidden after a date. */
-  note?: { text: string; hideAfter: string };
+  /** A short note for visitors. `hideAfter` takes it away after a date. */
+  note?: { text: string; hideAfter?: string };
 };
 
 export const offers: Offer[] = [
@@ -56,7 +53,6 @@ export const offers: Offer[] = [
     price: "Free",
     status: "open",
     operatorConfirmed: true,
-    batch: false,
     startDate: null,
     endDate: null,
     seats: null,
@@ -75,7 +71,6 @@ export const offers: Offer[] = [
     days: 15,
     status: "open",
     operatorConfirmed: true,
-    batch: true,
     startDate: null,
     endDate: null,
     seats: null,
@@ -83,8 +78,7 @@ export const offers: Offer[] = [
     openLabel: "Join the Sprint",
     topic: "sprint",
     note: {
-      text: "The first Sprint is planned for 1 to 15 February 2027, for ages 18 and over.",
-      hideAfter: "2027-02-01",
+      text: "Start any time after you sign up. It takes about 25 hours in all: roughly 2 hours a day, for 15 days or less.",
     },
   },
   {
@@ -96,13 +90,13 @@ export const offers: Offer[] = [
     days: 60,
     status: "open",
     operatorConfirmed: true,
-    batch: true,
     startDate: null,
     endDate: null,
     seats: null,
     actionUrl: null,
     openLabel: "Join the Internship",
     topic: "internship",
+    note: { text: "There is no fixed start date." },
   },
   {
     id: "launch-program",
@@ -114,13 +108,13 @@ export const offers: Offer[] = [
     days: 100,
     status: "open",
     operatorConfirmed: true,
-    batch: true,
     startDate: null,
     endDate: null,
     seats: null,
     actionUrl: null,
     openLabel: "Join with your team",
     topic: "launch-program",
+    note: { text: "There is no fixed start date." },
   },
   {
     // Run by Incubator.in, which has announced these dates.
@@ -131,7 +125,6 @@ export const offers: Offer[] = [
     price: 499,
     status: "open",
     operatorConfirmed: true,
-    batch: false,
     startDate: "2027-01-01",
     endDate: "2027-03-31",
     seats: null,
@@ -148,7 +141,6 @@ export const offers: Offer[] = [
     price: "Free",
     status: "soon",
     operatorConfirmed: false,
-    batch: false,
     startDate: null,
     endDate: null,
     seats: null,
@@ -165,7 +157,6 @@ export const offers: Offer[] = [
     price: null,
     status: "soon",
     operatorConfirmed: false,
-    batch: false,
     startDate: null,
     endDate: null,
     seats: null,

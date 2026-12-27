@@ -10,8 +10,8 @@ Tick items here when their issue is closed.
 - [ ] **Notion token for both forms**: connect the integration to Contributor Applications and Ecosystem Join Requests, set `NOTION_TOKEN` in Vercel (Production), and redeploy. Until then both pages offer a ready-started email instead.
 - [ ] **Verify live submissions**: send one message through /join and one through /ecosystem/join, confirm each appears in Notion with Review Status "New", then delete them.
 - [x] **Operator**: the operations teams of the partner firms, Incubator.in and 10xGrowth (27 December 2026).
-- [ ] **Start dates and payment**: add each start date to `src/content/offers.ts`, and the payment page as `actionUrl`. Until then people join by email.
-- [ ] **Sprint price**: ₹99 for the virtual Sprint, decided 27 December 2026. talentexcel.com still includes its first Sprint in a ₹365 plan.
+- [ ] **Payment**: when a programme has its own page for joining or paying, put it in `actionUrl` in `src/content/offers.ts`. Until then people join by email. No programme has a fixed start date.
+- [ ] **Sprint price**: ₹99 for the virtual Sprint, decided 27 December 2026. talentexcel.com still gives fixed dates and a ₹365 plan for its first Sprint.
 - [ ] **Inner Technology**: itvidya.com and the shared footer package still say "IT Vidya".
 - [ ] **WhatsApp Community invitation URL**: set `NEXT_PUBLIC_WHATSAPP_COMMUNITY_URL`.
 - [x] **Name**: SaSarjan, with the motto "CoCreate India's Future".
@@ -19,7 +19,7 @@ Tick items here when their issue is closed.
 
 ### Recommended before wider promotion
 - [x] **Privacy notice**: published at `/privacy` (content in `src/content/privacy.ts`). It is linked from the footer, the data FAQ and the consent text. `NEXT_PUBLIC_PRIVACY_NOTICE_URL` is optional and overrides it. Originally: the site now collects personal data itself (name, email, state, role and experience, plus optional phone, age group and gender) and stores it in Notion. Publish a notice and set `NEXT_PUBLIC_PRIVACY_NOTICE_URL`. Cover what is collected, why, who can see it, how long it is kept, how to ask for deletion, and that Notion processes the data. Consider India's DPDP Act, 2023. Link it from the form's consent text as well.
-- [ ] **Contact email**: defaults to `info@sasarjan.com`. It is in the footer, the `/join` sidebar and the form's error message, so make sure someone monitors it.
+- [ ] **Contact email**: defaults to `team@sasarjan.com`. It is in the footer, the `/join` sidebar and the form's error message, so make sure someone monitors it.
 - [ ] **Terms of participation** (optional): set `NEXT_PUBLIC_TERMS_URL`.
 - [ ] **Analytics**: add a cookieless tool (Umami or Plausible) so the events in README → Analytics are recorded. Describe it in the privacy notice.
 - [x] **Share images**: made for every page from `src/content/pages.ts`.
