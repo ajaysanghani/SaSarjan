@@ -1,70 +1,76 @@
-import type { Metadata } from "next";
-import { alt as shareAlt, size as shareSize } from "@/app/opengraph-image";
 import { ShieldCheck } from "lucide-react";
-import { AnalyticsListener } from "@/components/AnalyticsListener";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { JoinForm } from "@/components/JoinForm";
+import { PageShell } from "@/components/PageShell";
 import { siteConfig } from "@/config/site";
-import { joinPage } from "@/content/join-form";
+import { joinGroups, notSure } from "@/content/intentions";
+import { joinPage, under18 } from "@/content/join-form";
+import { pageMetadata } from "@/lib/metadata";
 import { notionConfigured } from "@/lib/notion";
 
-const title = `Join the Initiative — ${siteConfig.name}`;
-const description =
-  "Offer your experience to CoCreate India's Future: national and state leadership, operations and implementation, think tank and policy research, mentoring, and young contributors.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  ...(siteConfig.siteUrl && { alternates: { canonical: "/join" } }),
-  // Own share-preview text; otherwise the root layout's home-page title and url are used.
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    siteName: siteConfig.name,
-    title,
-    description,
-    // Setting openGraph here drops the root share image, so name it again.
-    images: [{ url: "/opengraph-image", ...shareSize, alt: shareAlt }],
-    ...(siteConfig.siteUrl && { url: "/join" }),
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [{ url: "/opengraph-image", alt: shareAlt }],
-  },
-};
+export const metadata = pageMetadata("join");
 
 export default function JoinPage() {
   const { contactEmail, links } = siteConfig;
-  // Without a Notion token the form cannot save anything, so offer the fallbacks instead.
-  const fallback = links.notionFormUrl ?? (contactEmail ? `mailto:${contactEmail}` : null);
 
   return (
-    <>
-      <a href="#main" className="skip-link">
-        Skip to main content
-      </a>
-      <Header />
-      <main id="main" tabIndex={-1} className="join-page">
+    <PageShell>
+      <section className="container opening">
+        <h1 className="opening__heading">{joinPage.heading}</h1>
+        <p className="opening__text">{joinPage.text}</p>
+      </section>
+
+      <section className="container choice" aria-labelledby="choice-heading">
+        <h2 id="choice-heading" className="heading">
+          {joinPage.choice}
+        </h2>
+        <div className="choice__groups">
+          {joinGroups.map((group) => (
+            <div key={group.heading}>
+              <h3 className="small-heading">{group.heading}</h3>
+              <ul className="lines">
+                {group.items.map((item) => (
+                  <li key={item.text}>
+                    <a href={item.href}>{item.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="choice__last">
+          <a href={notSure.href}>{notSure.text}</a>
+        </p>
+      </section>
+
+      <section id="form" className="join-page">
         <div className="container join-layout">
           <div className="join-main">
             <header className="join-header">
-              <p className="eyebrow">{joinPage.eyebrow}</p>
-              <h1 className="join-header__heading">{joinPage.heading}</h1>
-              <p className="section__lead">{joinPage.lead}</p>
+              <h2 className="join-header__heading">{joinPage.form.heading}</h2>
+              <p className="section__lead">{joinPage.form.lead}</p>
+              <p className="join-under18">{under18}</p>
             </header>
 
             {notionConfigured() ? (
               <JoinForm contactEmail={contactEmail} />
             ) : (
+              // Without storage the form could not save anything, so it is not shown at all.
               <div className="join-alert" role="note">
                 <p className="join-alert__title">The application form is being set up.</p>
-                {fallback && (
+                {links.notionFormUrl ? (
                   <p>
-                    In the meantime, please <a href={fallback}>apply here</a>.
+                    In the meantime, please <a href={links.notionFormUrl}>apply here</a>.
                   </p>
+                ) : (
+                  contactEmail && (
+                    <p>
+                      In the meantime, please email{" "}
+                      <a href={`mailto:${contactEmail}?subject=${encodeURIComponent("Joining SaSarjan")}`}>
+                        {contactEmail}
+                      </a>{" "}
+                      and tell us a little about yourself.
+                    </p>
+                  )
                 )}
               </div>
             )}
@@ -88,11 +94,14 @@ export default function JoinPage() {
                 Questions? <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
               </p>
             )}
+            {links.whatsappCommunityUrl && (
+              <p className="join-aside__contact">
+                <a href={links.whatsappCommunityUrl}>{siteConfig.cta.secondaryLabel}</a>
+              </p>
+            )}
           </aside>
         </div>
-      </main>
-      <Footer />
-      <AnalyticsListener />
-    </>
+      </section>
+    </PageShell>
   );
 }

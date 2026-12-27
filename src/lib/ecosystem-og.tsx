@@ -1,19 +1,18 @@
 import { ImageResponse } from "next/og";
 import { ecosystemSites } from "@sasarjan/web-core";
+import { shareBrandMark, shareColours } from "./share-image";
+import { shareSize } from "./share-size";
 
 /** The /ecosystem share image: 1200×630, drawn at build time, no image files. */
-export const ecosystemOgSize = { width: 1200, height: 630 };
+export const ecosystemOgSize = shareSize;
 export const ecosystemOgAlt =
   "SaSarjan — CoCreating a World of Collective Prosperity. Seven initiatives: " +
   ecosystemSites.map((s) => s.name).join(", ") +
   ".";
 
-// The site's accent colours (globals.css --accent-strong and --accent-soft).
-const ACCENT = "#961556";
-const SOFT = "#fbe9f2";
-const TEXT = "#2a1621";
+const { accentStrong: ACCENT, soft: SOFT, text: TEXT } = shareColours;
 
-export function renderEcosystemOg() {
+export async function renderEcosystemOg() {
   return new ImageResponse(
     (
       <div
@@ -30,7 +29,7 @@ export function renderEcosystemOg() {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 34, fontWeight: 700, color: ACCENT, letterSpacing: 1 }}>SaSarjan</div>
+          <div style={{ display: "flex" }}>{await shareBrandMark(72)}</div>
           <div style={{ marginTop: 18, fontSize: 68, fontWeight: 800, lineHeight: 1.08, maxWidth: 980 }}>
             CoCreating a World of Collective Prosperity
           </div>

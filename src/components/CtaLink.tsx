@@ -1,42 +1,28 @@
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 
 type Props = {
-  /** Configured destination. Nothing is rendered when it is null. */
+  /** Destination. Nothing is rendered when it is null. */
   href: string | null;
   label: string;
-  variant?: "primary" | "secondary";
-  /** Analytics event name fired on click. */
-  event: string;
-  /** Where on the page this CTA sits, for analytics. */
-  placement: string;
+  variant?: "primary" | "secondary" | "light" | "quiet";
+  /** Analytics event sent on click, and its id. */
+  event?: "initiative_visited" | "program_button";
+  eventId?: string;
 };
 
 /**
- * Button-styled link. Links within this site open in place; external web
- * links open in a new tab with `noopener` and tell screen-reader users so;
- * `mailto:` links open the visitor's email app. Renders nothing when no
- * destination is configured.
+ * Button-styled link. All links open in the same tab, so the Back button always works. The arrow
+ * points up and out when the link leaves this site; `mailto:` links open the visitor's email app.
  */
-export function CtaLink({ href, label, variant = "primary", event, placement }: Props) {
+export function CtaLink({ href, label, variant = "primary", event, eventId }: Props) {
   if (!href) return null;
-
   const isEmail = href.startsWith("mailto:");
-  const isInternal = href.startsWith("/") || href.startsWith("#");
-  const Icon = isEmail ? Mail : isInternal ? ArrowRight : ArrowUpRight;
-
+  const Icon = isEmail ? Mail : href.startsWith("/") || href.startsWith("#") ? ArrowRight : ArrowUpRight;
   return (
-    <a
-      className={`btn btn--${variant}`}
-      href={href}
-      {...(isEmail || isInternal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-      data-track={event}
-      data-track-id={placement}
-    >
+    <a className={`btn btn--${variant}`} href={href} data-track={event} data-track-id={eventId}>
       {label}
       <Icon className="btn__icon" aria-hidden="true" focusable="false" />
-      {!isInternal && (
-        <span className="sr-only">{isEmail ? "(opens your email app)" : "(opens in a new tab)"}</span>
-      )}
+      {isEmail && <span className="sr-only">(opens your email app)</span>}
     </a>
   );
 }

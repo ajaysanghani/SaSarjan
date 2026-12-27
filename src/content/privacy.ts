@@ -3,19 +3,19 @@ import { siteConfig } from "@/config/site";
 /**
  * Privacy notice shown at /privacy.
  *
- * Keep it true: update it whenever the /join fields, the storage (Notion),
+ * Keep it true: update it whenever the fields of either form, the storage (Notion),
  * the hosting (Vercel), analytics or the review team change.
  */
 
 const email = siteConfig.contactEmail ?? "info@sasarjan.com";
 
-export const privacyUpdated = "25 November 2026";
+export const privacyUpdated = "27 December 2026";
 
 export const privacySections: { heading: string; paragraphs?: string[]; list?: string[]; note?: string }[] = [
   {
     heading: "Who we are",
     paragraphs: [
-      `This website is run by the ${siteConfig.name} organising team (SaSarjan). Under India's Digital Personal Data Protection Act, 2023, we are responsible for the information you give us.`,
+      `This website is run by the ${siteConfig.name} organising team. Under India's Digital Personal Data Protection Act, 2023, we are responsible for the information you give us.`,
       `Contact for anything in this notice: ${email}.`,
     ],
   },
@@ -26,6 +26,15 @@ export const privacySections: { heading: string; paragraphs?: string[]; list?: s
       "Required: full name, email, state or Union Territory, current role and organisation, years of experience, how you would like to contribute, focus areas, and your consent.",
       "Optional: phone or WhatsApp number, city or district, LinkedIn or website, areas of expertise, achievements, what you can offer and would like to learn, time commitment, languages, how you heard about us, who referred you, age group and gender.",
     ],
+  },
+  {
+    heading: "The shorter form",
+    paragraphs: ["When you write to us through the form on /ecosystem/join, we collect:"],
+    list: [
+      "Required: name, email and how you would like to take part.",
+      "Optional: organisation, the initiative you are interested in, skills, what you would like to contribute, and a message.",
+    ],
+    note: "If you arrive from a link about one topic, such as offering a space or helping with a question, the message box already begins with a line that names it. You can change or remove that line. It is saved only as part of your message. By sending this form, you agree that we may store it and contact you.",
   },
   {
     heading: "What we never collect",
@@ -41,13 +50,13 @@ export const privacySections: { heading: string; paragraphs?: string[]; list?: s
       "To introduce you to relevant working groups and people in the initiative.",
     ],
     note:
-      "We rely on the consent you give with the checkbox on the form. We do not sell your information or use it for advertising.",
+      "We rely on the consent you give when you send a form. We do not sell your information or use it for advertising.",
   },
   {
     heading: "Who can see it",
     list: [
-      "Our core organising team, who review applications in a private Notion database.",
-      "Notion Labs, Inc., which stores the applications. Its servers are mainly in the United States, so your data may be stored outside India.",
+      "Our core organising team, who review applications and messages in private Notion databases.",
+      "Notion Labs, Inc., which stores them. Its servers are mainly in the United States, so your data may be stored outside India.",
       "Vercel Inc., which hosts this website and handles the form submission in transit. Its servers may also be outside India.",
     ],
     note:
@@ -56,7 +65,7 @@ export const privacySections: { heading: string; paragraphs?: string[]; list?: s
   {
     heading: "How long we keep it",
     paragraphs: [
-      "We keep your application while you take part, and for up to 24 months after our last contact with you. Then we delete it. If you withdraw consent, we delete it sooner.",
+      "We keep your application or message while you take part, and for up to 24 months after our last contact with you. Then we delete it. If you withdraw consent, we delete it sooner.",
     ],
   },
   {
@@ -74,7 +83,7 @@ export const privacySections: { heading: string; paragraphs?: string[]; list?: s
   {
     heading: "Age",
     paragraphs: [
-      "The form is for people aged 18 and over. If you are under 18, please ask a parent or guardian to contact us before you apply.",
+      "Our forms are for people aged 18 and over. If you are under 18, please ask a parent, guardian or teacher to write to us.",
     ],
   },
   {

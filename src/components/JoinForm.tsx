@@ -74,7 +74,7 @@ export function JoinForm({ contactEmail }: { contactEmail: string | null }) {
     if (state.status === "error") summaryRef.current?.focus();
     if (state.status === "success") {
       successRef.current?.focus();
-      track("join_submitted");
+      track("form_saved", { id: "join" });
     }
   }, [state]);
 
@@ -325,7 +325,7 @@ export function JoinForm({ contactEmail }: { contactEmail: string | null }) {
             aria-describedby={errors.consent ? "f-consent-error" : undefined}
           />
           <span>
-            I agree that the CoCreate India&apos;s Future team may store this information and contact me about
+            I agree that the SaSarjan team may store this information and contact me about
             participation, as described in the{" "}
             <a href={siteConfig.links.privacyNoticeUrl} target="_blank" rel="noopener noreferrer">
               privacy notice<span className="sr-only"> (opens in a new tab)</span>

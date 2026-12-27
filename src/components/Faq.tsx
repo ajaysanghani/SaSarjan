@@ -1,14 +1,16 @@
 import { ChevronDown } from "lucide-react";
 import { faqs } from "@/content/faqs";
-import { Section } from "./Section";
 
 /** Native <details> disclosures: keyboard and screen-reader accessible with no JavaScript. */
 export function Faq() {
   return (
-    <Section id="faq" eyebrow="Questions" heading="Frequently asked questions" tone="muted">
+    <section id="faq" aria-labelledby="faq-heading" className="container band">
+      <h2 id="faq-heading" className="heading">
+        Questions people ask
+      </h2>
       <div className="faq-list">
         {faqs.map((faq) => (
-          <details key={faq.id} className="faq" data-track-toggle="faq_open" data-track-id={faq.id}>
+          <details key={faq.id} className="faq">
             <summary className="faq__question">
               <h3 className="faq__question-text">{faq.question}</h3>
               <ChevronDown className="faq__chevron" aria-hidden="true" focusable="false" />
@@ -34,6 +36,6 @@ export function Faq() {
           </details>
         ))}
       </div>
-    </Section>
+    </section>
   );
 }

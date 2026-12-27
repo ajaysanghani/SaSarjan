@@ -1,16 +1,17 @@
 import "server-only";
 import { defineSiteConfig } from "@sasarjan/web-core/config";
+import { nav } from "@/config/nav";
 import { ecosystemJoinHref, joinHref, siteConfig } from "@/config/site";
 import { notionConfigured } from "@/lib/notion";
 
-const { nav, launchYear } = siteConfig;
+const { launchYear } = siteConfig;
 
 /**
  * Shared SaSarjan ecosystem footer and /ecosystem page settings (`@sasarjan/web-core`).
  * Server code only: the config module bundles zod.
  *
  * Deliberately unset:
- * - `siteName`: the ecosystem directory shows "SaSarjan", not the provisional site name.
+ * - `siteName`: defaults to "SaSarjan", which is also this site's name.
  * - `footer.contactEmail`: whether info@sasarjan.com becomes the shared contact is still open.
  *
  * `cocreator` points "Become a CoCreator" and the /ecosystem pathway actions at the "Join the
@@ -25,7 +26,7 @@ export const site = defineSiteConfig({
     siteLinks: [
       {
         heading: "Explore",
-        links: [...nav, { label: "FAQ", href: "/#faq" }, { label: "Join the Initiative", href: "/join" }],
+        links: [...nav.map(({ label, href }) => ({ label, href })), { label: "Join SaSarjan", href: joinHref }],
       },
     ],
     // No policy links: the site's own footer shows the privacy and terms links, and `band` doesn't.
@@ -35,6 +36,6 @@ export const site = defineSiteConfig({
   },
   introduction: {
     // On /ecosystem, after "Become a CoCreator": this site's own call to action.
-    ctas: [{ label: siteConfig.cta.primaryLabel, href: joinHref, variant: "primary" }],
+    ctas: [{ label: "Join SaSarjan", href: joinHref, variant: "primary" }],
   },
 });

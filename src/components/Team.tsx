@@ -1,12 +1,14 @@
 import { siteConfig } from "@/config/site";
-import { Section } from "./Section";
 
 /** "Who we are": the people behind the initiative and early updates. Renders nothing until filled in. */
 export function Team() {
   const { team, updates } = siteConfig;
   if (team.length === 0 && updates.length === 0) return null;
   return (
-    <Section id="who-we-are" eyebrow="Who we are" heading="The people getting this started.">
+    <section id="who-we-are" aria-labelledby="who-heading" className="container band">
+      <h2 id="who-heading" className="heading">
+        Who we are
+      </h2>
       {team.length > 0 && (
         <ul className="team-list">
           {team.map((p) => (
@@ -48,6 +50,6 @@ export function Team() {
           </ul>
         </>
       )}
-    </Section>
+    </section>
   );
 }

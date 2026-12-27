@@ -18,10 +18,10 @@ const { links, contactEmail } = siteConfig;
 export const faqs: Faq[] = [
   {
     id: "purpose",
-    question: "What is the purpose of this initiative?",
+    question: "What is SaSarjan for?",
     answer: [
-      "To bring together people with diverse knowledge and experience to understand societal challenges, design better systems and develop practical solutions — contributing to transparent, inclusive and effective governance and collective prosperity.",
-      "It is an invitation to a long-term process of learning, research, system design, experimentation and improvement, not a one-off discussion.",
+      "To bring people, ideas, expertise, organisations and capital to one table, so that problems too big for any one of us can be understood and solved together.",
+      "We work through seven initiatives. Each works on one change, and together they are one effort.",
     ],
   },
   {
@@ -42,14 +42,14 @@ export const faqs: Faq[] = [
     id: "location",
     question: "Can I contribute from any state or Union Territory?",
     answer: [
-      "Yes. We welcome participation from every state and Union Territory, and from rural, urban and remote locations alike. You can join and contribute online from wherever you are.",
+      "Yes. We welcome people from every state and Union Territory, from villages, towns and cities alike. The Sprint, Internship and Launch Program are virtual. OpenMinds circles meet in person, and you could begin one where you live.",
     ],
   },
   {
     id: "time",
     question: "Can I participate while studying or working full-time?",
     answer: [
-      "Yes. Contribution formats are flexible. Tell us your approximate availability when you join, and contribute in ways that fit around your other commitments.",
+      "Yes. Tell us your approximate availability when you join, and contribute in ways that fit around your other commitments.",
     ],
   },
   {
@@ -61,9 +61,9 @@ export const faqs: Faq[] = [
   },
   {
     id: "pathways",
-    question: "How can I participate as a mentor, implementer or learner?",
+    question: "How can I take part?",
     answer: [
-      "Tell us which pathways interest you when you join: Guides and Mentors, the Co-creation and Implementation Team, or Emerging Contributors and Learners. These are flexible pathways, not ranks, and you can change how you contribute over time.",
+      "Begin with what you would like to bring: an idea, a skill, some time, a space or support. The Join page leads you to a page that explains each one before it asks you for anything. You can change how you contribute over time.",
     ],
   },
   {
@@ -78,7 +78,7 @@ export const faqs: Faq[] = [
     id: "transparency",
     question: "How will transparency and accountability be maintained?",
     answer: [
-      "Transparency is one of our founding principles. We make objectives, proposals, decisions and progress understandable and reviewable, and share progress updates with participants.",
+      "Transparency is one of our principles. On the About page we say what runs today, what is being prepared and what is still a hope, with the date we last checked.",
       "We describe our working arrangements openly and refine them based on what we learn.",
     ],
   },
@@ -87,7 +87,7 @@ export const faqs: Faq[] = [
     question: "How will my information be used?",
     answer: [
       "The information you choose to share when you join is used to understand your interests and to contact you about participation. We ask only for what is useful for that purpose — never for Aadhaar numbers or identity documents. Any demographic questions are optional.",
-      "Applications are stored in a private Notion database that only our core organising team can see. Notion is a third-party service, so its own terms and privacy policy also apply.",
+      "Applications and messages are stored in private Notion databases that only our core organising team can see. Notion is a third-party service, so its own terms and privacy policy also apply.",
       ...(contactEmail
         ? [`For questions about your information, contact ${contactEmail}.`]
         : []),

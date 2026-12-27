@@ -1,0 +1,1214 @@
+/* ==========================================================================
+   Drawings. Each one is finished in the HTML. SiteBehaviours adds `draw-waiting` to those still
+   below the screen, and `draw-playing` when they arrive: only then does anything move, once.
+   ========================================================================== */
+
+.hand,
+.tree,
+.cushions,
+.table,
+.well__picture,
+.street__picture,
+.sky__picture,
+.kitchen__picture,
+.plan {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+svg text {
+  font-family: var(--font-sans);
+}
+
+/* --- Five things, one hand --- */
+
+.hand {
+  max-width: 19rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .hand {
+    max-width: 30rem;
+  }
+}
+
+.five--still .hand {
+  max-width: 24rem;
+}
+
+.hand__outline {
+  fill: var(--accent-strong);
+  stroke: var(--accent-strong);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hand__fill {
+  fill: var(--accent-soft);
+  stroke: var(--accent-soft);
+  stroke-linecap: round;
+}
+
+.hand__crease {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-opacity: 0.55;
+  stroke-width: 2;
+}
+
+.hand__words text {
+  fill: var(--text);
+  font-size: 23px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 6px;
+}
+
+.hand__threads path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-width: 2.5;
+}
+
+.hand__note {
+  translate: 0 -8px;
+}
+
+.hand__paper {
+  fill: #fff;
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.hand__paper--done {
+  fill: var(--accent-strong);
+  stroke: var(--accent-strong);
+}
+
+.hand__note text {
+  fill: #fff;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.draw-waiting .hand__threads path {
+  stroke-dashoffset: 1;
+}
+
+.draw-waiting .hand__note {
+  translate: 0 0;
+}
+
+.draw-waiting .hand__paper--done {
+  opacity: 0;
+}
+
+.draw-waiting .hand__note text {
+  fill: var(--text);
+}
+
+.draw-playing .hand__threads path {
+  animation: draw-line 0.35s ease-out calc(var(--i) * 0.26s) backwards;
+}
+
+.draw-playing .hand__note {
+  animation: lift 0.4s ease-out 1.4s backwards;
+}
+
+.draw-playing .hand__paper--done {
+  animation: appear 0.4s ease-out 1.4s backwards;
+}
+
+.draw-playing .hand__note text {
+  animation: ink 0.4s ease-out 1.4s backwards;
+}
+
+@keyframes draw-line {
+  from { stroke-dashoffset: 1; }
+}
+
+@keyframes lift {
+  from { translate: 0 0; }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+@keyframes ink {
+  from { fill: var(--text); }
+}
+
+/* --- Seven streams, one river --- */
+
+.streams {
+  container-type: inline-size;
+  margin-top: 2rem;
+}
+
+/* The drawing's units are 1/1000 of this box, so 1cqw is 10 units. */
+.streams__top {
+  display: grid;
+  grid-template-columns: 20% 1fr;
+}
+
+.streams__lanes {
+  width: 100%;
+  height: 100%;
+}
+
+.streams__lanes .stream {
+  stroke-width: 1.35cqw;
+  vector-effect: non-scaling-stroke;
+}
+
+.stream {
+  fill: none;
+  stroke: #cf6a9d;
+  stroke-width: 13.5;
+}
+
+.stream--1 {
+  stroke: #b61c67;
+}
+
+.streams__list {
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+
+.streams__list a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 0.7rem 0 0.7rem 0.75rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.streams__name {
+  color: var(--accent-strong);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.streams__line {
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 2.7vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.streams__list a:hover .streams__line,
+.streams__list a:focus-visible .streams__line {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+.streams__river {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -1px;
+}
+
+.streams__water {
+  fill: var(--accent-strong);
+}
+
+.streams__word {
+  fill: #fff;
+  font-family: var(--font-serif);
+  font-size: 58px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 700px) {
+  .streams__list a {
+    padding-block: 1rem;
+    padding-left: 1.5rem;
+  }
+}
+
+.streams__end {
+  margin-top: 1.5rem;
+}
+
+.streams__end > p {
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.draw-waiting .streams__lanes,
+.draw-waiting .streams__river {
+  opacity: 0;
+}
+
+.draw-playing .streams__lanes {
+  animation: flow-down 1.1s ease-in backwards;
+}
+
+.draw-playing .streams__river {
+  animation: flow-right 0.8s ease-out 1.05s backwards;
+}
+
+@keyframes flow-down {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes flow-right {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* --- The full river on /together --- */
+
+.river {
+  margin-top: clamp(2rem, 6vw, 4rem);
+}
+
+.river__row {
+  display: grid;
+  grid-template-columns: 24% 1fr;
+}
+
+/* One pixel taller than its row, so no hairline shows between rows. */
+.river__water {
+  width: 100%;
+  height: calc(100% + 1px);
+}
+
+.river__stream {
+  fill: none;
+  stroke: #cf6a9d;
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+}
+
+.river__body {
+  fill: var(--accent-strong);
+}
+
+.river__text {
+  max-width: 38rem;
+  padding: 1.75rem 0 1.75rem 0.75rem;
+}
+
+.river__name {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.river__name a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.river__text > p:last-child {
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 700px) {
+  .river__text {
+    padding: 3.5rem 0 3.5rem 3rem;
+  }
+  .river__stream {
+    stroke-width: 5px;
+  }
+}
+
+.river__mouth svg {
+  display: block;
+  width: 100%;
+  height: clamp(4rem, 10vw, 8rem);
+  margin-top: -1px;
+}
+
+.river__sea {
+  margin-top: -1px;
+  padding: 1.5rem clamp(1.25rem, 6vw, 5rem) clamp(2.5rem, 7vw, 5rem);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--accent-strong);
+  color: #fff;
+  font-family: var(--font-serif);
+}
+
+.river__word {
+  font-size: clamp(2.125rem, 9vw, 6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.river__line {
+  margin-top: 1rem;
+  font-size: clamp(1.1875rem, 3vw, 1.875rem);
+  line-height: 1.3;
+}
+
+.draw-waiting .river__water {
+  opacity: 0;
+}
+
+.draw-playing .river__water {
+  animation: flow-down 0.9s ease-out backwards;
+}
+
+/* --- The river bank --- */
+
+.bank {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bank__water {
+  fill: var(--accent-soft);
+}
+
+.bank__ground {
+  fill: #dfc9d5;
+}
+
+.bank__person {
+  fill: none;
+  stroke: var(--text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 8;
+}
+
+.bank__person circle {
+  fill: var(--text);
+  stroke: none;
+}
+
+.bank__ripples path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+/* --- The tree --- */
+
+.tree {
+  max-width: 28rem;
+  align-self: center;
+}
+
+.tree__sky {
+  fill: none;
+  stroke: var(--accent);
+  stroke-dasharray: 3 9;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.tree__sun,
+.tree__fruit circle {
+  fill: var(--accent);
+}
+
+.tree__line,
+.tree__ground {
+  fill: none;
+  stroke: var(--text);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.tree__ground {
+  stroke-width: 2;
+}
+
+.tree__leaves-outline circle {
+  stroke: var(--text);
+  stroke-width: 7;
+}
+
+.tree__leaves circle {
+  fill: #f6dce8;
+}
+
+.readings {
+  display: flex;
+  flex-direction: column;
+}
+
+.readings .tree-list {
+  flex: 1;
+}
+
+.readings .tree-list > div {
+  min-height: 6.5rem;
+}
+
+.readings__choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.readings__choice button {
+  min-height: 44px;
+  padding: 0.35rem 0.9rem;
+  border: 1.5px solid var(--accent-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--accent-strong);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.readings__choice button[aria-pressed="true"] {
+  background: var(--accent-strong);
+  color: #fff;
+}
+
+.letter .tree-list dt {
+  font-size: 1.25rem;
+}
+
+.letter .tree-list dd {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 599px) {
+  .tree-with-list {
+    grid-template-columns: 1fr;
+  }
+  .tree-with-list .tree {
+    max-width: 14rem;
+    margin-inline: auto;
+  }
+  .tree-list > div {
+    padding-block: 0.75rem;
+  }
+  .readings .tree-list > div {
+    min-height: 5.25rem;
+  }
+}
+
+/* --- Nanha Sitara: the night sky --- */
+
+.sky > p {
+  margin-top: 0.75rem;
+}
+
+.sky__inner {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.sky__picture rect {
+  fill: var(--text);
+}
+
+.sky__line,
+.sky__ring {
+  fill: none;
+  stroke: #f3a9cb;
+  stroke-width: 1.75;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.6s ease-out;
+}
+
+.sky__line[data-on="true"] {
+  stroke-dashoffset: 0;
+}
+
+.sky__ring {
+  stroke-dasharray: none;
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+}
+
+.sky__ring[data-on="true"] {
+  opacity: 1;
+}
+
+.sky__star polygon {
+  fill: #a98699;
+  transition: fill 0.3s ease;
+}
+
+.sky__star[data-on="true"] polygon {
+  fill: #fff;
+}
+
+.sky__star text {
+  fill: #f3e3eb;
+  font-size: 15px;
+}
+
+.sky__child {
+  fill: #fff;
+}
+
+.sky__people li {
+  padding-block: 0.35rem;
+}
+
+.sky__people button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--accent-strong);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.sky__could {
+  margin-left: 0.6rem;
+}
+
+.sky__could--off {
+  display: none;
+}
+
+.sky__who {
+  font-weight: 600;
+}
+
+.sky__done {
+  min-height: 1.7em;
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .sky__inner {
+    grid-template-columns: 7fr 5fr;
+    gap: 3rem;
+    align-items: center;
+  }
+}
+
+/* --- Inner Technology: the stepwell --- */
+
+.well {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.well__picture {
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.well__level { stroke: var(--text); stroke-width: 1.5; }
+.well__level--0 { fill: #faf0f5; }
+.well__level--1 { fill: #f3dfe9; }
+.well__level--2 { fill: #e6c5d5; }
+.well__level--3 { fill: #cd9db5; }
+.well__level--4 { fill: #a86f8b; }
+
+.well__edge,
+.well__corner {
+  fill: none;
+  stroke: var(--text);
+  stroke-opacity: 0.35;
+  stroke-width: 1;
+}
+
+.well__water {
+  fill: var(--text);
+}
+
+.well__levels {
+  margin-top: 1.5rem;
+}
+
+.well__levels li {
+  border-bottom: 1px solid var(--border);
+}
+
+.well__levels summary {
+  min-height: 48px;
+  padding-block: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.well__levels summary::marker {
+  color: var(--accent);
+}
+
+.well__levels p {
+  padding-bottom: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 900px) {
+  .well {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+}
+
+/* --- TalentExcel: the sheet of work --- */
+
+.sheet {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 6vw, 4rem) clamp(1.25rem, 6vw, 4rem);
+  border: 1px solid var(--border);
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(42 22 33 / 0.12), 0 24px 60px rgb(42 22 33 / 0.1);
+}
+
+.sheet__label {
+  color: var(--muted);
+}
+
+.sheet__heading {
+  margin-top: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  letter-spacing: -0.02em;
+}
+
+.sheet__before {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.sheet li,
+.sheet__last {
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-serif);
+  font-size: clamp(1.1875rem, 3vw, 1.5rem);
+  line-height: 1.3;
+}
+
+.sheet ul {
+  margin-top: 1.25rem;
+}
+
+.sheet li {
+  font-weight: 600;
+}
+
+.sheet__last {
+  border-bottom: 2px dashed var(--accent);
+  color: var(--accent-strong);
+}
+
+.draw-waiting.sheet li {
+  opacity: 0;
+}
+
+.draw-playing.sheet li {
+  animation: write 0.45s ease-out calc(0.2s + var(--i) * 0.4s) backwards;
+}
+
+@keyframes write {
+  from { opacity: 0; translate: 0 10px; }
+}
+
+/* --- SevaPremi: the street --- */
+
+.street__picture {
+  margin-top: 1.25rem;
+}
+
+.street__sky { fill: var(--text); }
+.street__house { fill: #4b2f3e; }
+.street__door { fill: var(--text); }
+.street__window { fill: #2f1a26; transition: fill 0.4s ease; }
+[data-lit="true"] > .street__window { fill: #ffe3f0; }
+
+.street__ground,
+.street__lamp {
+  fill: none;
+  stroke: #d9b9c8;
+  stroke-width: 4;
+}
+
+.street__bulb {
+  fill: #6d5160;
+  transition: fill 0.4s ease;
+}
+
+.street__glow {
+  fill: #ffe3f0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+[data-done="true"] .street__glow { opacity: 0.32; }
+[data-done="true"] .street__bulb { fill: #fff; }
+
+.street__line {
+  min-height: 1.4em;
+  margin-block: 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* --- Incubator.in: seven frames --- */
+
+.frames__list {
+  display: grid;
+  margin-top: 1.5rem;
+}
+
+.frames__list li {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.frames__list svg {
+  width: 100%;
+  fill: none;
+  stroke: var(--text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.frame__sketch { stroke: var(--accent); stroke-dasharray: 3 4; }
+.frame__fill { fill: #f3a9cb; }
+.frame__person { fill: var(--text); }
+
+.frames__list h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+@media (min-width: 1000px) {
+  .frames__list {
+    grid-template-columns: repeat(7, 1fr);
+    border-top: 1px solid var(--text);
+    border-bottom: 1px solid var(--text);
+  }
+  .frames__list li {
+    display: block;
+    padding: 1.25rem 0.75rem 1.5rem;
+    border-top: 0;
+  }
+  .frames__list li + li {
+    border-left: 1px solid var(--border);
+  }
+  .frames__list h3 {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+  .frames__list p {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+}
+
+/* --- 10xGrowth: the kitchen --- */
+
+.kitchen__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  margin-top: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kitchen__switch input {
+  appearance: none;
+  position: relative;
+  width: 3.25rem;
+  height: 1.875rem;
+  border-radius: 999px;
+  background: #8b7482;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.kitchen__switch input::before {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.475rem;
+  height: 1.475rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 0.2s ease;
+}
+
+.kitchen__switch input:checked {
+  background: var(--accent-strong);
+}
+
+.kitchen__switch input:checked::before {
+  translate: 1.375rem 0;
+}
+
+.kitchen__picture {
+  max-width: 48rem;
+  margin-top: 1rem;
+}
+
+.kitchen__wall,
+.kitchen__door {
+  fill: none;
+  stroke: var(--text);
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.kitchen__door {
+  stroke-width: 3;
+}
+
+.kitchen__run {
+  fill: none;
+  stroke: var(--accent);
+  stroke-dasharray: 5 8;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.kitchen__station { fill: var(--accent-soft); stroke: var(--accent-strong); stroke-width: 2; }
+.kitchen__pot { fill: #fff; stroke: var(--text); stroke-width: 2.5; }
+.kitchen__number { fill: var(--text); font-size: 17px; font-weight: 600; }
+.kitchen__helper { fill: #b98aa1; }
+.kitchen__counter { fill: var(--accent-soft); stroke: var(--accent-strong); stroke-width: 2; }
+
+.kitchen__cook { transform: translate(505px, 150px); transition: transform 0.7s ease-in-out; }
+.kitchen__cook circle { fill: var(--accent-strong); }
+.kitchen__cook .kitchen__hat { fill: #fff; }
+
+.kitchen__run,
+.kitchen__station,
+.kitchen__helper,
+.kitchen__counter {
+  transition: opacity 0.5s ease;
+}
+
+[data-works="true"] .kitchen__run,
+[data-works="false"] .kitchen__station,
+[data-works="false"] .kitchen__helper,
+[data-works="false"] .kitchen__counter {
+  opacity: 0;
+}
+
+[data-works="false"] .kitchen__cook {
+  transform: translate(250px, 144px);
+}
+
+.kitchen__line {
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.kitchen__stations {
+  margin-top: 1.25rem;
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+
+.kitchen__stations li {
+  padding: 0.35rem 0 0.35rem 0.25rem;
+}
+
+.kitchen__stations li::marker {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+@media (min-width: 800px) {
+  .kitchen__stations {
+    columns: 2;
+    column-gap: 4rem;
+    max-width: 56rem;
+  }
+}
+
+/* --- OpenMinds: the circle of cushions --- */
+
+.cushions {
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+.cushions__one { fill: #edc4d7; stroke: var(--accent-strong); stroke-width: 1.5; }
+.cushions__one--1 { fill: var(--accent-soft); }
+.cushions__one--2 { fill: #d893b4; }
+.cushions__button { fill: var(--accent-strong); }
+
+.cushions__yours rect {
+  fill: #fff;
+  stroke: var(--accent-strong);
+  stroke-dasharray: 7 6;
+  stroke-width: 2.5;
+}
+
+.cushions__yours text {
+  fill: var(--accent-strong);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.cushions__yours:hover rect {
+  fill: var(--accent-soft);
+}
+
+/* --- Startups: the shared table --- */
+
+.table {
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.table__top { fill: #5a2f45; }
+.table__ring { fill: none; stroke: #c98fab; stroke-width: 1.5; }
+.table__paper { fill: #fff; }
+.table__shoulders { fill: #e4a9c5; }
+.table__head { fill: #fff; }
+.table__seat { fill: none; stroke: #f3c3da; stroke-dasharray: 6 6; stroke-width: 2; }
+.table text { fill: #fff; font-size: 18px; font-weight: 500; }
+
+/* --- Kendra: the floor plan that grows --- */
+
+.floor,
+.plans {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.plan {
+  max-width: 34rem;
+}
+
+.plan__field { fill: #fff; stroke: var(--border); stroke-dasharray: 1.5 1.5; stroke-width: 0.4; }
+.plan__room { stroke: var(--accent-strong); stroke-width: 0.45; }
+.plan__room--0 { fill: var(--accent-soft); }
+.plan__room--1 { fill: #fff; }
+.plan__room--2 { fill: #f4d3e2; }
+.plan__wall { fill: none; stroke: var(--text); stroke-width: 1.1; }
+.plan text { fill: var(--text); font-size: 4.2px; font-weight: 600; }
+
+.floor__label { font-weight: 600; }
+
+.floor__value {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.floor input {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--accent-strong);
+  cursor: pointer;
+}
+
+.floor__name {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.plan__rooms {
+  min-height: 16.5rem;
+  margin-top: 0.5rem;
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+
+.plan__rooms li {
+  padding-block: 0.15rem;
+}
+
+.plan__rooms li::marker {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+@media (min-width: 800px) {
+  .floor {
+    grid-template-columns: 6fr 5fr;
+    gap: 4rem;
+    align-items: center;
+  }
+}
+
+/* --- Unsolved: the threads and the seed --- */
+
+.threads {
+  display: grid;
+  grid-template-columns: 22rem 1fr 11rem;
+  margin-top: 1.5rem;
+}
+
+.threads ul {
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+
+.threads__areas button {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.threads button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 60px;
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.threads__brands button {
+  align-items: flex-start;
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.threads button:hover {
+  background: var(--accent-soft);
+}
+
+.threads button[data-lit="false"] {
+  color: #8b7482;
+}
+
+.threads button[aria-pressed="true"] {
+  color: var(--accent-strong);
+}
+
+.threads__open {
+  color: var(--accent-strong);
+  font-size: 1rem;
+}
+
+.threads svg {
+  width: 100%;
+  height: 100%;
+}
+
+.threads path {
+  fill: none;
+  stroke: #cf8fae;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  transition: opacity 0.2s ease;
+}
+
+.threads path[data-lit="true"] {
+  stroke: var(--accent-strong);
+  stroke-width: 3px;
+}
+
+.threads path[data-faded="true"] {
+  opacity: 0.2;
+}
+
+.seed-steps {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.seed-steps li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.seed-steps strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.seeds {
+  width: 100%;
+  fill: none;
+  stroke: var(--text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.75;
+}
+
+.seed {
+  fill: var(--accent);
+  stroke: none;
+}
+
+@media (min-width: 900px) {
+  .seed-steps {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+  }
+  .seed-steps li {
+    display: block;
+  }
+  .seeds {
+    max-width: 11rem;
+    margin-bottom: 0.75rem;
+  }
+}

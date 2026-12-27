@@ -1,15 +1,16 @@
 /**
  * Central site configuration.
  *
- * Everything the project owner is likely to change before or after launch
- * lives here: name, wordmark, hero copy, external destinations and contact
- * details. Section content (focus areas, FAQs, etc.) lives in `src/content/`.
+ * Name, motto, external destinations and contact details. Brands and logos are in
+ * `brands.ts`, and the words on each page are in `src/content/`.
  *
  * External URLs can be written here directly (the first argument of
  * `urlSetting` / `setting`) or supplied through environment variables (see
  * `.env.example`), which take precedence. Optional links that are empty are
  * simply not shown.
  */
+
+import { siteBrand } from "./brands";
 
 /** Returns the env value if set, otherwise the value written here, otherwise null. */
 function setting(direct: string, fromEnv: string | undefined): string | null {
@@ -30,39 +31,20 @@ function urlSetting(direct: string, fromEnv: string | undefined): string | null 
 }
 
 export const siteConfig = {
-  /** Provisional working name. Change freely. */
-  name: "CoCreate India's Future",
+  /** Public name of the site, from the SaSarjan entry in brands.ts (the logo is there too). */
+  name: siteBrand.name,
 
-  /** Logo shown in the header and footer. Set to null to use the text wordmark instead. */
-  logo: {
-    src: "/logo.png",
-    alt: "SaSarjan — co-creating together",
-    width: 750,
-    height: 213,
-  } as { src: string; alt: string; width: number; height: number } | null,
+  /** Motto, shown with the name in page titles and the footer. */
+  motto: "CoCreate India's Future",
 
-  /** Text wordmark, used when `logo` is null. `accent` is rendered in the accent colour. */
-  wordmark: { lead: "CoCreate", accent: "India's Future" },
+  /** Mission, shown in the footer and in structured data. */
+  mission: "Solve the Unsolved. Advance Collective Prosperity.",
 
-  /** Short purpose statement used in the footer and metadata. */
-  tagline:
-    "Bringing together India's knowledge, experience and creativity to co-create transparent, inclusive and effective systems for collective prosperity.",
-
-  /** Alternative supporting statement, kept for reuse. */
-  altTagline: "From scattered efforts to collective progress.",
-
-  hero: {
-    headline: "India's Future Is a Collective Creation.",
-    body: [
-      "India's challenges are interconnected. Their solutions require people who understand different parts of society to learn from one another and work together.",
-      "We are bringing together people across expertise, generations, professions and regions to co-create transparent, inclusive and effective systems that serve people, strengthen communities and regenerate nature.",
-    ],
-    /** One concrete line on what joining means, shown just above the buttons. */
-    ask: "Join a working group on an area you care about. Give what time you can, even a few hours a month.",
-  },
+  /** Central idea, shown above the main heading on the home page. */
+  idea: "CoCreating Together for Collective Prosperity",
 
   /**
-   * "Who we are" section on the home page. Hidden while empty: add real people only.
+   * "Who we are" section on /about. Hidden while empty: add real people only.
    * `photo` is a path under /public (e.g. "/team/name.jpg") or null for an initial.
    */
   team: [] as { name: string; role: string; photo: string | null; url?: string }[],
@@ -71,7 +53,7 @@ export const siteConfig = {
   updates: [] as { date: string; text: string }[],
 
   cta: {
-    primaryLabel: "Join the Initiative",
+    primaryLabel: "Join",
     secondaryLabel: "Join the WhatsApp Community",
   },
 
@@ -100,15 +82,6 @@ export const siteConfig = {
 
   /** Copyright start year. Footer shows "2026" or "2026–<current year>". */
   launchYear: 2026,
-
-  nav: [
-    { label: "Purpose", href: "/#purpose" },
-    { label: "Focus Areas", href: "/#focus-areas" },
-    { label: "Participation", href: "/#participation" },
-    { label: "Principles", href: "/#principles" },
-    { label: "How We Work", href: "/#how-we-work" },
-    { label: "Ecosystem", href: "/ecosystem" },
-  ],
 };
 
 export type SiteConfig = typeof siteConfig;

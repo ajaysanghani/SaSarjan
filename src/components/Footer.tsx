@@ -1,26 +1,28 @@
 import { SharedFooter } from "@sasarjan/web-core";
+import { nav } from "@/config/nav";
 import { joinHref, siteConfig } from "@/config/site";
+import { shareAProblem } from "@/content/intentions";
 import { site } from "@/site.config";
-import { Wordmark } from "./Wordmark";
+import { HomeLink } from "./Brand";
 
 /**
  * Site footer with the shared SaSarjan ecosystem band (`@sasarjan/web-core`).
  * Pass `condensed` on pages that already show the ecosystem tagline and introduction (/ecosystem).
  */
 export function Footer({ condensed = false }: { condensed?: boolean }) {
-  const { name, tagline, nav, links, contactEmail, social, launchYear, cta } = siteConfig;
+  const { name, motto, mission, links, contactEmail, social, launchYear, cta } = siteConfig;
   const year = new Date().getFullYear();
   const years = year > launchYear ? `${launchYear}–${year}` : `${launchYear}`;
 
   const takePart = [
-    joinHref && { label: cta.primaryLabel, href: joinHref, event: "cta_join" },
+    { label: "Join SaSarjan", href: joinHref },
+    shareAProblem,
     links.whatsappCommunityUrl && {
       label: cta.secondaryLabel,
       href: links.whatsappCommunityUrl,
-      event: "cta_whatsapp_community",
     },
-    ...social.map((s) => ({ label: s.label, href: s.url, event: "social_link" })),
-  ].filter(Boolean) as { label: string; href: string; event: string }[];
+    ...social.map((s) => ({ label: s.label, href: s.url })),
+  ].filter(Boolean) as { label: string; href: string }[];
 
   const legal = [
     { label: "Privacy notice", href: links.privacyNoticeUrl },
@@ -31,9 +33,9 @@ export function Footer({ condensed = false }: { condensed?: boolean }) {
     <footer className="site-footer">
       <div className="container site-footer__inner">
         <div className="site-footer__about">
-          <Wordmark />
-          <p className="site-footer__name">{name}</p>
-          <p>{tagline}</p>
+          <HomeLink />
+          <p className="site-footer__name">{motto}</p>
+          <p>{mission}</p>
         </div>
 
         <nav aria-label="Footer">
@@ -45,7 +47,7 @@ export function Footer({ condensed = false }: { condensed?: boolean }) {
               </li>
             ))}
             <li>
-              <a href="/#faq">FAQ</a>
+              <a href="/ecosystem">Ecosystem</a>
             </li>
           </ul>
         </nav>
@@ -61,8 +63,6 @@ export function Footer({ condensed = false }: { condensed?: boolean }) {
                   <a
                     href={l.href}
                     {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    data-track={l.event}
-                    data-track-id="footer"
                   >
                     {l.label}
                     {isExternal && <span className="sr-only"> (opens in a new tab)</span>}

@@ -1,17 +1,24 @@
 import { focusAreas } from "./focus-areas";
 
 /**
- * Copy and options for the "Join the Initiative" form on /join.
+ * Copy and options for /join.
  *
  * Option values must match the option names in the Notion "Contributor
  * Applications" database exactly, or Notion creates a new option. Edit both
  * together.
  */
 
+/** Shown beside every form. */
+export const under18 = "If you are under 18, please ask a parent or teacher to write to us.";
+
 export const joinPage = {
-  eyebrow: "Participate",
-  heading: "Join CoCreate India's Future",
-  lead: "We are bringing together people across expertise, generations and regions to co-create transparent, inclusive and effective systems. Tell us about your experience and how you would like to contribute. It takes about one minute, and you can add more detail if you like.",
+  heading: "There is a place for you here",
+  text: "Tell us a little about yourself. You do not need to have every answer to begin.",
+  choice: "What would you like to bring?",
+  form: {
+    heading: "Ready to join SaSarjan?",
+    lead: "Tell us about your experience and how you would like to contribute. It takes about one minute, and you can add more if you like.",
+  },
   privacy:
     "We never ask for Aadhaar numbers or identity documents. Questions about age and gender are optional and help us see who is missing.",
   next: {

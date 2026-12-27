@@ -12,6 +12,7 @@ import {
   initiativeOptions,
   interestOptions,
 } from "@/lib/ecosystem-join";
+import { track } from "@/lib/analytics";
 
 const initialState: EcosystemJoinState = { status: "idle" };
 
@@ -29,11 +30,20 @@ const fieldLabels: Record<JoinField, string> = {
 
 export function EcosystemJoinForm({
   contactEmail,
+  mailto,
   initialInterest,
+  initialMessage,
+  topic,
 }: {
   contactEmail: string | null;
-  /** Interest label preselected from a `?interest=` link on /ecosystem. */
+  /** Email link for when saving fails, with the topic as its subject. */
+  mailto: string;
+  /** Interest label preselected from the link. */
   initialInterest: string;
+  /** Opening line of the Message box, from the link's topic. */
+  initialMessage: string;
+  /** What the visitor came to write about, for the thank-you message. */
+  topic: { thanks: string; thisWeek: string } | null;
 }) {
   const [state, formAction, pending] = useActionState(submitEcosystemJoin, initialState);
   const summaryRef = useRef<HTMLDivElement>(null);
@@ -41,17 +51,26 @@ export function EcosystemJoinForm({
 
   useEffect(() => {
     if (state.status === "error") summaryRef.current?.focus();
-    if (state.status === "success") successRef.current?.focus();
+    if (state.status === "success") {
+      successRef.current?.focus();
+      track("form_saved", { id: "ecosystem_join" });
+    }
   }, [state]);
 
   if (state.status === "success") {
     return (
       <div ref={successRef} className="join-success" tabIndex={-1} role="status">
         <CircleCheck className="join-success__icon" aria-hidden="true" focusable="false" />
-        <h2 className="join-success__heading">Thank you. Your information has been received.</h2>
-        <p>We will review it for relevant opportunities across the SaSarjan ecosystem.</p>
-        <a className="btn btn--secondary" href="/ecosystem">
-          Back to the ecosystem
+        <h2 className="join-success__heading">
+          Thank you for writing to us{topic ? ` about ${topic.thanks}` : ""}. Your message has been received.
+        </h2>
+        {topic && (
+          <p>
+            <strong>One thing you could do this week:</strong> {topic.thisWeek}
+          </p>
+        )}
+        <a className="btn btn--secondary" href="/unsolved">
+          See the questions we care about
         </a>
       </div>
     );
@@ -80,7 +99,7 @@ export function EcosystemJoinForm({
           )}
           {errorList.length === 0 && contactEmail && (
             <p>
-              Email: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+              Email: <a href={mailto}>{contactEmail}</a>
             </p>
           )}
         </div>
@@ -155,12 +174,12 @@ export function EcosystemJoinForm({
           maxLength={LONG_MAX}
         />
         <Area name="contribution" label="What would you like to contribute?" rows={4} errors={errors} value={v.contribution} />
-        <Area name="message" label="Anything else you would like us to know?" rows={3} errors={errors} value={v.message} />
+        <Area name="message" label="Message" rows={5} errors={errors} value={v.message ?? initialMessage} />
       </fieldset>
 
       <p className="join-hint">
-        By submitting this form, you agree that SaSarjan may store this information and contact you about relevant
-        opportunities in the ecosystem.
+        By submitting this form, you agree that SaSarjan may store this information and contact you about
+        taking part.
       </p>
 
       <button type="submit" className="btn btn--primary join-submit" disabled={pending}>
@@ -170,7 +189,7 @@ export function EcosystemJoinForm({
             Sending…
           </>
         ) : (
-          "Join the Ecosystem"
+          "Send"
         )}
       </button>
     </form>
