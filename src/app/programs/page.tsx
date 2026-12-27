@@ -4,6 +4,7 @@ import { ProgramButton } from "@/components/ProgramButton";
 import { Answers, EndStep, MoreLink } from "@/components/ui";
 import { Bank } from "@/components/visuals/Bank";
 import { getBrand } from "@/config/brands";
+import { programAges } from "@/content/offers";
 import { programsPage as copy } from "@/content/programs";
 import { pageMetadata } from "@/lib/metadata";
 import { getOffer, lengthAndPrice, offerNote, priceText } from "@/lib/offers";
@@ -69,6 +70,7 @@ export default function ProgramsPage() {
                 </p>
                 {step.small && <p className="small">{step.small}</p>}
                 {note && <p className="small">{note}</p>}
+                <p className="small">{programAges}</p>
                 <ProgramButton offer={offer} />
                 {step.link && <MoreLink href={step.link.href}>{step.link.label}</MoreLink>}
               </div>

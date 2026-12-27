@@ -2,6 +2,7 @@ import { CtaLink } from "@/components/CtaLink";
 import { PageShell } from "@/components/PageShell";
 import { EndStep, MoreLink, StatusLabel } from "@/components/ui";
 import { Cushions } from "@/components/visuals/Circles";
+import { programAges } from "@/content/offers";
 import { openmindsPage as copy } from "@/content/openminds";
 import { joinLink } from "@/content/topics";
 import { pageMetadata } from "@/lib/metadata";
@@ -24,6 +25,7 @@ export default function OpenMindsPage() {
             SahaChintan (<span lang="hi">सह-चिंतन</span>) {copy.intro}
           </p>
           <CtaLink {...button} event="program_button" eventId="openminds" />
+          <p className="opening__small small">{programAges}</p>
         </div>
         <Cushions empty={copy.empty} />
       </section>

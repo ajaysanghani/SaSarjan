@@ -1,3 +1,5 @@
+import { programAges } from "./offers";
+
 /**
  * The topics a "write to us" link can carry, e.g. /ecosystem/join?interest=learner&topic=sprint.
  * Any other value is ignored. Build links with `joinLink`, so the interest always matches.
@@ -20,6 +22,9 @@ export type Topic = {
   /** One thing to do now, while they wait. */
   thisWeek: string;
 };
+
+const consentLine = "If under 18, a parent's name and consent";
+const under18 = `${programAges} Please ask a parent to write to us.`;
 
 export const topics = {
   "kendra-university": {
@@ -46,7 +51,8 @@ export const topics = {
     lead: "Tell us where you are, and whether you would like to join a circle or begin one.",
     about: "starting or joining an OpenMinds circle",
     thanks: "an OpenMinds circle",
-    details: ["Join a circle or begin one"],
+    details: ["Join a circle or begin one", "Age", consentLine],
+    under18,
     thisWeek: "Ask a friend: what did you once love doing that you have stopped?",
   },
   sprint: {
@@ -55,9 +61,8 @@ export const topics = {
     lead: "Fifteen days, virtual. Tell us your name, your email and one skill you would like to try.",
     about: "the 15-day Sprint",
     thanks: "the Sprint",
-    details: ["One skill I would like to try", "Age", "If under 18, a parent's name and consent"],
-    under18:
-      "The Sprint is for ages 18 and over. If you are under 18, you need a parent's consent, so please ask a parent to write to us.",
+    details: ["One skill I would like to try", "Age", consentLine],
+    under18,
     thisWeek: "Choose one small thing you could finish, and give it fifteen minutes today.",
   },
   internship: {
@@ -66,7 +71,8 @@ export const topics = {
     lead: "Sixty days, virtual. Tell us your name, your email and what you would like to practise.",
     about: "the 60-day Internship",
     thanks: "the Internship",
-    details: ["What I would like to practise", "Age"],
+    details: ["What I would like to practise", "Age", consentLine],
+    under18,
     thisWeek: "Find one small business near you, and ask what takes up most of their time.",
   },
   "launch-program": {
@@ -75,7 +81,8 @@ export const topics = {
     lead: "A hundred days, virtual. Tell us your name, your email, who is in your team and what your idea is.",
     about: "the 100-day Launch Program",
     thanks: "the Launch Program",
-    details: ["Who is in our team", "Our idea"],
+    details: ["Who is in our team", "Our idea", "Our ages", "For anyone under 18, a parent's name and consent"],
+    under18,
     thisWeek: "Tell your idea to five people who would use it, and write down what they say.",
   },
   startup: {

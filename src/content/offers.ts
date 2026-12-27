@@ -78,7 +78,7 @@ export const offers: Offer[] = [
     openLabel: "Join the Sprint",
     topic: "sprint",
     note: {
-      text: "Start any time after you sign up. It takes about 25 hours in all: roughly 2 hours a day, for 15 days or less. For ages 18 and over. Under 18, you need a parent's consent.",
+      text: "Start any time after you sign up. It takes about 25 hours in all: roughly 2 hours a day, for 15 days or less.",
     },
   },
   {
@@ -166,6 +166,9 @@ export const offers: Offer[] = [
     topic: "kendra-space",
   },
 ];
+
+/** The age rule for all four programs. */
+export const programAges = "For ages 18 and over. If you are under 18, you need a parent's consent.";
 
 /** The four programs on /programs, smallest first. */
 export const programIds = ["openminds", "sprint", "internship", "launch-program"];
