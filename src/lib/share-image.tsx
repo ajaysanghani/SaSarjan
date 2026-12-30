@@ -10,7 +10,7 @@ import { shareSize } from "./share-size";
 export const shareColours = { accent: "#b61c67", accentStrong: "#961556", soft: "#fbe9f2", text: "#2a1621", muted: "#5e4a56" };
 
 /** The logo from brands.ts at a fixed height, or the name in type. An SVG logo needs its PNG copy here. */
-export async function shareBrandMark(height = 84) {
+export async function shareBrandMark(height = 120) {
   const { logo, name } = siteBrand;
   const src = logo?.png ?? logo?.src;
   const type = src && { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg" }[src.split(".").pop() ?? ""];
