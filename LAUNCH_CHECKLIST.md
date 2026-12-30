@@ -23,7 +23,7 @@ Tick items here when their issue is closed.
 - [ ] **Terms of participation** (optional): set `NEXT_PUBLIC_TERMS_URL`.
 - [ ] **Analytics**: add a cookieless tool (Umami or Plausible) so the events in README → Analytics are recorded. Describe it in the privacy notice.
 - [x] **Share images**: made for every page from `src/content/pages.ts`.
-- [x] **Logo**: `public/brands/sasarjan.png`. New logos for all brands are expected; see "Replace a logo" in the README.
+- [x] **Logo**: `public/brands/sasarjan-logo.svg`, with a PNG copy beside it. New logos for all brands are expected; see "Replace a logo" in the README.
 
 ## Join form and Notion database
 

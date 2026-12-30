@@ -10,8 +10,10 @@
  */
 
 export type BrandLogo = {
-  /** Path under /public, e.g. "/brands/sasarjan.png". */
+  /** Path under /public, e.g. "/brands/sasarjan-logo.svg". */
   src: string;
+  /** A PNG copy of an SVG logo, for share images, search data and the old /logo.png address. */
+  png?: string;
   width: number;
   height: number;
   alt: string;
@@ -86,9 +88,10 @@ export const brands: Brand[] = [
     website: "https://sasarjan.com",
     page: "/together",
     logo: {
-      src: "/brands/sasarjan.png",
-      width: 750,
-      height: 213,
+      src: "/brands/sasarjan-logo.svg",
+      png: "/brands/sasarjan-logo.png",
+      width: 141,
+      height: 40,
       alt: "SaSarjan",
     },
   },

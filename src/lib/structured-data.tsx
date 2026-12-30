@@ -14,7 +14,7 @@ export function organisationData() {
       name,
       ...(siteBrand.hindiName && { alternateName: siteBrand.hindiName }),
       url,
-      ...(siteBrand.logo && { logo: new URL(siteBrand.logo.src, siteUrl).toString() }),
+      ...(siteBrand.logo && { logo: new URL(siteBrand.logo.png ?? siteBrand.logo.src, siteUrl).toString() }),
       description: mission,
       ...(contactEmail && { email: contactEmail }),
       ...(social.length > 0 && { sameAs: social.map((s) => s.url) }),

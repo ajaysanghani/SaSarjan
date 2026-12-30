@@ -55,7 +55,8 @@ phone number or a private invite link in it.
 3. Put it in `public/brands/`. To replace an old logo, give the new file a new name.
 4. Open `src/config/brands.ts` and find the brand.
 5. Set `logo` to `{ src: "/brands/talentexcel.png", width: 600, height: 200, alt: "TalentExcel" }`.
-6. Use the file's real width and height, so it is not stretched.
+6. Use the file's real width and height, so it is not stretched. For this site's own logo, if it is an SVG, add
+   `png: "/brands/sasarjan-logo.png"` too: share images and search engines need a PNG copy.
 7. To go back to the name in type, set `logo: null`.
 8. For the small browser icon, replace `src/app/icon.png` with a square picture.
 9. Commit and push to `main`.

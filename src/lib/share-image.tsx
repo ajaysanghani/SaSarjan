@@ -9,14 +9,15 @@ import { shareSize } from "./share-size";
 /** Colours for share images, the same as in globals.css (images cannot read CSS). */
 export const shareColours = { accent: "#b61c67", accentStrong: "#961556", soft: "#fbe9f2", text: "#2a1621", muted: "#5e4a56" };
 
-/** The logo from brands.ts at a fixed height, or the name in type. PNG and JPEG logos only. */
+/** The logo from brands.ts at a fixed height, or the name in type. An SVG logo needs its PNG copy here. */
 export async function shareBrandMark(height = 84) {
   const { logo, name } = siteBrand;
-  const type = logo && { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg" }[logo.src.split(".").pop() ?? ""];
-  if (!logo || !type) {
+  const src = logo?.png ?? logo?.src;
+  const type = src && { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg" }[src.split(".").pop() ?? ""];
+  if (!logo || !src || !type) {
     return <div style={{ fontSize: height * 0.45, fontWeight: 700, color: shareColours.accentStrong }}>{name}</div>;
   }
-  const file = await readFile(path.join(process.cwd(), "public", logo.src));
+  const file = await readFile(path.join(process.cwd(), "public", src));
   return (
     // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
     <img src={`data:${type};base64,${file.toString("base64")}`} height={height} width={(height * logo.width) / logo.height} />
