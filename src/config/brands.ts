@@ -90,7 +90,7 @@ export const brands: Brand[] = [
     logo: {
       src: "/brands/sasarjan-logo-tagline.svg",
       png: "/brands/sasarjan-logo-tagline.png",
-      width: 346,
+      width: 351,
       height: 100,
       alt: "SaSarjan",
     },
