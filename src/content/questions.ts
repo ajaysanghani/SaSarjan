@@ -75,7 +75,7 @@ export const questions: Question[] = [
     id: "fresh-on-the-way",
     theme: "Organisations",
     question: "How do vegetables, milk and medicines stay fresh on the way to a small town?",
-    who: { name: "Venture SaSarjan Studio, with Incubator.in", href: "/startups" },
+    who: { name: "Bharat SaSarjan, with Incubator.in", href: "/startups" },
     youCan: "bring a team, or guide one.",
   },
   {

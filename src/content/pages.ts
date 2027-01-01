@@ -83,7 +83,7 @@ const fixedPages: Page[] = [
     path: "/startups",
     title: "Startups, with Incubator.in",
     description:
-      "Venture SaSarjan Studio and the other ways Bharat SaSarjan and Incubator.in help you build a venture that solves something real.",
+      "Bharat SaSarjan expert panels and the other ways SaSarjan and Incubator.in help you build a venture that solves something real.",
     share: "Build a venture that solves something real",
     priority: 0.7,
   },

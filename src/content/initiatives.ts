@@ -232,9 +232,9 @@ export const initiatives: Initiative[] = [
         {
           label: "prepared",
           offerId: "studio",
-          title: "Venture SaSarjan Studio",
+          title: "Bharat SaSarjan",
           text: "a panel of experts who listen, question, guide and back you.",
-          url: "https://incubator.in/venture-sasarjan-studio",
+          url: "https://incubator.in/bharat-sasarjan",
         },
       ],
       whoFor:

@@ -74,7 +74,7 @@ export const programsPage = {
   },
   after: {
     heading: "After the last step",
-    text: "A venture that has taken its first steps may wish to sit with experts at the Venture SaSarjan Studio. Someone who loves solving local problems may find a home in SevaPremi. Someone else may simply go back to work with clearer eyes. All of these count.",
+    text: "A venture that has taken its first steps may wish to sit with experts at Bharat SaSarjan. Someone who loves solving local problems may find a home in SevaPremi. Someone else may simply go back to work with clearer eyes. All of these count.",
     links: [
       { label: "How we support startups", href: "/startups" },
       { label: "About SevaPremi", href: "/initiatives/sevapremi" },

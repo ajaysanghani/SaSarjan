@@ -9,11 +9,11 @@ export const startupsPage = {
   label: "Bharat SaSarjan startups, with Incubator.in",
   heading: "Build a venture that solves something real",
   text: "A tiffin service, a farm tool, a new medicine. If it solves a problem people truly have, it belongs here. Bharat SaSarjan brings the problems and the people. Incubator.in helps you build.",
-  visit: "Visit Venture SaSarjan Studio",
+  visit: "Visit Bharat SaSarjan",
   looking: { label: "I am still looking for an idea", href: "https://incubator.in/ideabank" },
   studio: {
-    heading: "Venture SaSarjan Studio",
-    text: "Each cohort begins with one lead expert and grows to a panel of five. They listen, question, guide and back you, like co-creators, not critics.",
+    heading: "Bharat SaSarjan",
+    text: "Each cohort has a panel of up to five experts, all equals. They listen, question, guide and back you, like co-creators, not critics.",
     tracks: [
       { name: "Incubation", text: "For an idea or early version.", goal: "your first paying customers" },
       { name: "Acceleration", text: "For a venture that already has customers.", goal: "steady growth" },
@@ -85,7 +85,7 @@ export const startupsPage = {
       },
       {
         say: "I have customers.",
-        text: "The Acceleration track of the Studio is meant for you.",
+        text: "The Acceleration track of Bharat SaSarjan is meant for you.",
         link: { label: "Look at Acceleration", href: studio.url },
       },
     ],

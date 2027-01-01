@@ -73,10 +73,10 @@ export const steps = {
 
 export const studioTeaser = {
   label: "Bharat SaSarjan startups, with Incubator.in",
-  heading: "Venture SaSarjan Studio",
+  heading: "Bharat SaSarjan",
   text: "Bring an idea, or a venture that already has customers. A panel of experts will listen, question, guide and back you, like co-creators, not critics.",
   fee: `Application fee ${rupees(getOffer("studio").price as number)}`,
-  visit: "Visit the Studio",
+  visit: "Visit Bharat SaSarjan",
   more: "How we support startups",
 };
 

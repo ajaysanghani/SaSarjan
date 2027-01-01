@@ -76,11 +76,11 @@ export default function StartupsPage() {
               </div>
             ))}
             <div>
-              <h3>The three cohorts</h3>
+              <h3>The cohorts</h3>
               <ul>
-                {studio.cohorts.map(({ name, lead, url }) => (
+                {studio.cohorts.map(({ name, url }) => (
                   <li key={name}>
-                    <a href={url}>{name}</a>, led by {lead}
+                    <a href={url}>{name}</a>
                   </li>
                 ))}
               </ul>

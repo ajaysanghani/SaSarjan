@@ -119,7 +119,7 @@ export const offers: Offer[] = [
   {
     // Run by Incubator.in, which has announced these dates.
     id: "studio",
-    title: "Venture SaSarjan Studio",
+    title: "Bharat SaSarjan",
     give: "Bring an idea, or a venture that already has customers.",
     get: "Sit with a panel of experts who listen, question, guide and back you.",
     price: 499,
@@ -128,8 +128,8 @@ export const offers: Offer[] = [
     startDate: "2027-01-01",
     endDate: "2027-03-31",
     seats: null,
-    actionUrl: "https://incubator.in/venture-sasarjan-studio",
-    openLabel: "Visit the Studio",
+    actionUrl: "https://incubator.in/bharat-sasarjan",
+    openLabel: "Visit Bharat SaSarjan",
     alwaysOpenLabel: true,
     topic: "startup",
   },
@@ -173,11 +173,11 @@ export const programAges = "For ages 18 and over. If you are under 18, you need 
 /** The four programs on /programs, smallest first. */
 export const programIds = ["openminds", "sprint", "internship", "launch-program"];
 
-const studioUrl = "https://incubator.in/venture-sasarjan-studio";
+const studioUrl = "https://incubator.in/bharat-sasarjan";
 
 /**
- * Venture SaSarjan Studio, Cohort 1. Application dates and fee are in the "studio" offer above.
- * Checked against incubator.in on 27 December 2026.
+ * Bharat SaSarjan (formerly Venture SaSarjan Studio), Cohort 1. Application dates and fee are in the "studio" offer above.
+ * Checked against incubator.in on 1 January 2027.
  */
 export const studio = {
   url: studioUrl,
@@ -189,9 +189,14 @@ export const studio = {
   applyUrl: `${studioUrl}/apply`,
   joinUrl: `${studioUrl}/join`,
   cohorts: [
-    { name: "Logistics", lead: "Tamil Rajan", url: `${studioUrl}/logistics-tamil-rajan` },
-    { name: "Health", lead: "Dr. Shivam Singla", url: `${studioUrl}/health-shivam-singla` },
-    { name: "Education", lead: "Prof. David Wittenberg", url: `${studioUrl}/education-david-wittenberg` },
+    { name: "XR/VR/AR & Gaming", url: `${studioUrl}/xr-gaming` },
+    { name: "Cybersecurity", url: `${studioUrl}/cybersecurity` },
+    { name: "DeepTech", url: `${studioUrl}/deeptech` },
+    { name: "Quantum", url: `${studioUrl}/quantum` },
+    { name: "Higher Education", url: `${studioUrl}/higher-education` },
+    { name: "Cancer Care", url: `${studioUrl}/cancer-care` },
+    { name: "Logistics", url: `${studioUrl}/logistics` },
+    { name: "Agriculture", url: `${studioUrl}/agriculture` },
   ],
 };
 
