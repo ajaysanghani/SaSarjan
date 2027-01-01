@@ -13,7 +13,7 @@ export const startupsPage = {
   looking: { label: "I am still looking for an idea", href: "https://incubator.in/ideabank" },
   studio: {
     heading: "Bharat SaSarjan",
-    text: "Each cohort has a panel of up to five experts, all equals. They listen, question, guide and back you, like co-creators, not critics.",
+    text: "Each cohort has its own panel of experts. They listen, question, guide and back you, like co-creators, not critics.",
     tracks: [
       { name: "Incubation", text: "For an idea or early version.", goal: "your first paying customers" },
       { name: "Acceleration", text: "For a venture that already has customers.", goal: "steady growth" },

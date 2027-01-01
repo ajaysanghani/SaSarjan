@@ -37,7 +37,7 @@ export function Cushions({ empty }: { empty: string }) {
   );
 }
 
-/** A shared round table seen from above: one panelist, four open seats, a founder team arriving. */
+/** A shared round table seen from above: an expert panel and a founder team arriving. */
 export function RoundTable() {
   const person = (x: number, y: number, degrees: number, key: string) => (
     <g key={key} transform={`translate(${x} ${y}) rotate(${degrees})`}>
@@ -50,7 +50,7 @@ export function RoundTable() {
       className="table"
       viewBox="0 0 400 410"
       role="img"
-      aria-label="A round table seen from above, with one panelist seated, four open seats, and a founder team pulling up chairs"
+      aria-label="A round table seen from above, with an expert panel seated and a founder team pulling up chairs"
     >
       <circle className="table__top" cx="200" cy="190" r="104" />
       <circle className="table__ring" cx="200" cy="190" r="88" />
@@ -62,14 +62,12 @@ export function RoundTable() {
         [314, 112, 56],
         [66, 218, -100],
         [334, 218, 100],
-      ].map(([x, y, d]) => (
-        <ellipse key={x} className="table__seat" cx={x} cy={y} rx="26" ry="17" transform={`rotate(${d} ${x} ${y})`} />
-      ))}
+      ].map(([x, y, d]) => person(x, y, d, `panelist-${x}`))}
       {person(128, 338, 28, "one")}
       {person(200, 360, 0, "two")}
       {person(272, 338, -28, "three")}
       <text x="200" y="26" textAnchor="middle">
-        Panelist
+        Expert panel
       </text>
       <text x="200" y="402" textAnchor="middle">
         Your team

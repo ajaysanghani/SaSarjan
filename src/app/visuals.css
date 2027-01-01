@@ -1008,7 +1008,6 @@ svg text {
 .table__paper { fill: #fff; }
 .table__shoulders { fill: #e4a9c5; }
 .table__head { fill: #fff; }
-.table__seat { fill: none; stroke: #f3c3da; stroke-dasharray: 6 6; stroke-width: 2; }
 .table text { fill: #fff; font-size: 18px; font-weight: 500; }
 
 /* --- Kendra: the floor plan that grows --- */
