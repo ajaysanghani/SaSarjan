@@ -34,10 +34,10 @@ export const siteConfig = {
   /** Public name of the site, from the SaSarjan entry in brands.ts (the logo is there too). */
   name: siteBrand.name,
 
-  /** Motto, shown with the name in page titles and the footer. */
+  /** Motto, shown with the name in page titles. */
   motto: "CoCreate India's Future",
 
-  /** Mission, shown in the footer and in structured data. */
+  /** Mission, shown in structured data. */
   mission: "Solve the Unsolved. Advance Collective Prosperity.",
 
   /** Central idea, shown above the main heading on the home page. */

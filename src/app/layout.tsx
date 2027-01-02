@@ -3,7 +3,7 @@ import { Inter, Source_Serif_4 } from "next/font/google";
 import { SiteBehaviours } from "@/components/SiteBehaviours";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
-import "@sasarjan/web-core/styles.css"; // shared footer band and /ecosystem page; before the site's CSS
+import "@sasarjan/web-core/styles.css"; // shared footer and /ecosystem page; before the site's CSS
 import "./globals.css";
 import "./pages.css";
 import "./visuals.css";

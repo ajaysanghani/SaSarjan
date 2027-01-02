@@ -25,8 +25,9 @@ Production builds never show this notice.
 | --- | --- |
 | An initiative's name, line, website or logo | `src/config/brands.ts` |
 | Any price, date, seat count or programme status | `src/content/offers.ts` |
-| The menu | `src/config/nav.ts` |
-| Motto, mission, team, updates, contact links | `src/config/site.ts` |
+| The menu (the footer shows the same links) | `src/config/nav.ts` |
+| The footer's "Take part" links and tagline | `src/site.config.ts` |
+| Motto, mission, team, updates, contact links (also in the footer) | `src/config/site.ts` |
 | Home page words | `src/content/home.ts` |
 | Questions on the Wall of the Unsolved | `src/content/questions.ts` |
 | The ten areas and who works on them | `src/content/focus-areas.ts` |
@@ -122,14 +123,18 @@ deployments `noindex`.
 
 ## Shared SaSarjan ecosystem content
 
-The ecosystem band in the footer and the `/ecosystem` page come from
+The footer and the `/ecosystem` page come from
 [`@sasarjan/web-core`](https://www.npmjs.com/package/@sasarjan/web-core), pinned exactly (currently
-**0.3.1**). Their wording lives in that package, not here.
+**0.6.0**). The design, the family's logos, the Bharat SaSarjan banner, the WhatsApp invite and the
+wording of `/ecosystem` live in that package. This site's own links, tagline and contact details are
+set here, in the files below.
 
 | What | Where |
 | --- | --- |
-| Package settings (`siteId: "sasarjan"`, `/ecosystem` call to action) | `src/site.config.ts` (server-only) |
-| Footer band (`<SharedFooter variant="band" />`, condensed on `/ecosystem`) | `src/components/Footer.tsx` |
+| This site's footer links and tagline, and the `/ecosystem` call to action | `src/site.config.ts` (server-only) |
+| Footer links that follow the menu | `src/config/nav.ts` |
+| Email, privacy and terms addresses, launch year in the footer | `src/config/site.ts` |
+| Footer (`<SharedFooter variant="lean" />`, condensed on `/ecosystem`) | `src/components/Footer.tsx` |
 | `/ecosystem` page (`IntroductionPage`), its metadata and JSON-LD | `src/app/ecosystem/page.tsx` |
 | `/ecosystem` share image (1200×630, `next/og`) | `src/lib/ecosystem-og.tsx` |
 | Colours (`--swc-*` tokens mapped to the site tokens) | top of `src/app/globals.css` |

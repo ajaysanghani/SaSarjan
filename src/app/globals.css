@@ -37,7 +37,8 @@
   --area-10-bg: #e3e9ec; --area-10-fg: #3b5562;
 }
 
-/* @sasarjan/web-core (shared ecosystem footer band and /ecosystem page), mapped to the tokens above.
+/* @sasarjan/web-core (shared footer and /ecosystem page), mapped to the tokens above. The footer is
+   always white with its own colours, and takes only the width and gutter.
    Only --swc-* tokens: the package's styles never read the site's own variables. */
 :root {
   --swc-text: var(--text);
@@ -54,14 +55,6 @@
   --swc-tint: var(--accent-soft);
   /* The sticky header is already covered by html { scroll-padding-top }. */
   --swc-scroll-margin: 0.5rem;
-}
-
-/* Inside .site-footer the band sits on the footer's own surface. */
-.site-footer {
-  --swc-footer-bg: transparent;
-  --swc-footer-text: var(--text);
-  --swc-footer-muted: var(--muted);
-  --swc-footer-focus: var(--focus);
 }
 
 @media (min-width: 600px) {
@@ -316,81 +309,6 @@ main:focus {
 
 .faq__answer p + p {
   margin-top: 0.75rem;
-}
-
-/* ==========================================================================
-   Footer
-   ========================================================================== */
-
-.site-footer {
-  padding-top: 3.5rem;
-  background: var(--surface);
-  border-top: 3px solid var(--accent);
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.site-footer .home-link {
-  display: inline-block;
-  margin-bottom: 1rem;
-}
-
-.site-footer__inner {
-  display: grid;
-  gap: 2.5rem;
-  padding-bottom: 2.5rem;
-}
-
-.site-footer__name {
-  margin-bottom: 0.5rem;
-  color: var(--text);
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.site-footer__about {
-  max-width: 28rem;
-}
-
-.site-footer__heading {
-  margin-bottom: 0.75rem;
-  color: var(--accent);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.site-footer__list li + li {
-  margin-top: 0.4rem;
-}
-
-.site-footer__list a {
-  display: inline-block;
-  padding-block: 0.2rem;
-}
-
-.site-footer__bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-block: 1.25rem;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.site-footer__legal {
-  display: flex;
-  gap: 1.25rem;
-}
-
-@media (min-width: 800px) {
-  .site-footer__inner {
-    grid-template-columns: 2fr 1fr 1fr;
-  }
 }
 
 /* ==========================================================================
@@ -870,7 +788,7 @@ main:focus {
 }
 
 /* --------------------------------------------------------------------------
-   Join "Tell us more", Who we are, footer links
+   Join "Tell us more", Who we are
    -------------------------------------------------------------------------- */
 
 .join-more {
@@ -958,11 +876,4 @@ main:focus {
 
 .team-updates__date {
   font-weight: 600;
-}
-
-/* Footer links: at least 24px tall so they are easy to tap. */
-.site-footer__list a {
-  display: inline-block;
-  min-height: 24px;
-  padding-block: 2px;
 }
