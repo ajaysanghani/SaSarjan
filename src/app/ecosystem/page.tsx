@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function EcosystemPage() {
   return (
-    // The page already shows the tagline and introduction, so the footer band is condensed.
+    // The footer leaves out its link to this page.
     <PageShell condensedFooter>
       <JsonLd data={organisationData()} />
       <IntroductionPage site={site} as="div" />
